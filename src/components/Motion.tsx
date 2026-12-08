@@ -10,7 +10,7 @@ export default function Motion(){
   const cleanup:Array<()=>void>=[];
   const stage=document.querySelector<HTMLElement>('.video-hero');
   if(stage){root.classList.add('first-edition')}
-  const nodes=[...document.querySelectorAll<HTMLElement>('.reveal,.chapter-piece,.area-paper,.mosaic-tile,.social-print,.archive-grid .card,.project-figure,.project-intro,.project-notes,.media-section h2,.author-portrait,.author-profile .bio,.profile-page .bio,.contact-page,.end-grid')];
+  const nodes=[...document.querySelectorAll<HTMLElement>('.reveal,.chapter-piece,.area-paper,.mosaic-tile,.social-print,.archive-grid .card,.project-figure,.project-intro,.project-notes,.media-section h2,.author-portrait,.author-profile .bio,.profile-page .bio,.contact-page,.end-grid,.footer-signature')];
   const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('motion-entered');observer.unobserve(e.target)}},{threshold:.12,rootMargin:'0px 0px -12px 0px'});
   nodes.forEach(el=>{el.classList.add('motion-ready');const siblings=el.parentElement?Array.from(el.parentElement.children):[];el.style.setProperty('--sequence',String(Math.min(siblings.indexOf(el)%4,3)));observer.observe(el)});
   const manifest=document.querySelector<HTMLElement>('.editorial-manifest p');

@@ -1,0 +1,3 @@
+'use client';
+import {useState} from 'react';
+export default function TypeMarquee(){const [paused,setPaused]=useState(false);return <div className="type-marquee" data-paused={paused}><div className="marquee-track" aria-hidden="true">{Array.from({length:4},(_,i)=><span key={i}>PALAVRAS <i>✳</i> IMAGENS <i>✳</i> HISTÓRIAS <i>✳</i> </span>)}</div><button className="marquee-pause" aria-pressed={paused} onClick={()=>setPaused(v=>!v)} aria-label={paused?'Retomar faixa animada':'Pausar faixa animada'}>{paused?'▷':'Ⅱ'}</button></div>}

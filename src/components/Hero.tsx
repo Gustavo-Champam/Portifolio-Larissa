@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type {Picture} from '../content/catalog';
 import Photo from './Photo';
+import OrbitSeal from './OrbitSeal';
 type Slide={title:string;category:string;url:string;photo:Picture};
 export default function Hero({slides,back}:{slides:Slide[];back:Picture}){
  const [index,setIndex]=useState(0), stage=useRef<HTMLElement>(null);
@@ -20,6 +21,6 @@ export default function Hero({slides,back}:{slides:Slide[];back:Picture}){
  <Link className="float-piece float-f" href="/projetos/cagado-da-serra/"><div className="float-inner"><Photo photo={slides[2].photo} small eager/><span>06 / AUDIOVISUAL</span></div></Link>
  <div className="hero-center opening"><Image src="/brand/simbolo.webp" width={86} height={86} alt="" className="hero-sigil" priority/><div className="hero-author">LARISSA TIRABASSI</div><h1>O mundo através<br/>do <em>meu olhar.</em></h1><p>Jornalismo, imagem e comunicação.</p><Link href="#selecionados" className="hero-explore">Explorar trabalhos <span aria-hidden="true">↓</span></Link></div>
  </div>
- <div className="video-hero-foot"><span>JORNALISMO · AUDIOVISUAL · FOTOGRAFIA · DESIGN · MARKETING</span><div className="slide-control"><span aria-live="polite" className="slide-count">{String(index+1).padStart(2,'0')} / {String(slides.length).padStart(2,'0')}</span><button aria-label="Capa anterior" onClick={()=>change(-1)}>‹</button><button aria-label="Próxima capa" onClick={()=>change(1)}>›</button></div></div>
+ <OrbitSeal/><div className="video-hero-foot"><span>JORNALISMO · AUDIOVISUAL · FOTOGRAFIA · DESIGN · MARKETING</span><div className="slide-control"><span aria-live="polite" className="slide-count">{String(index+1).padStart(2,'0')} / {String(slides.length).padStart(2,'0')}</span><button aria-label="Capa anterior" onClick={()=>change(-1)}>‹</button><button aria-label="Próxima capa" onClick={()=>change(1)}>›</button></div></div>
  </section>
 }
