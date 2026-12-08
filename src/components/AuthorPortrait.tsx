@@ -1,0 +1,2 @@
+import Image from 'next/image';
+export default function AuthorPortrait(){return <figure className="author-portrait"><div className="portrait-label micro"><span>PERFIL / 01</span><span>COMUNICAÇÃO</span></div><div className="portrait-photo"><Image src="/brand/larissa-perfil.jpg" width={200} height={200} alt="Retrato profissional de Larissa Tirabassi" loading="eager"/></div><figcaption><span>Larissa Tirabassi</span><span className="micro">Jornalismo · Audiovisual · Design</span></figcaption></figure>}

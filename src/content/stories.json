@@ -1,0 +1,512 @@
+[
+  {
+    "slug": "revista-singular",
+    "title": "Revista Singular",
+    "category": "Design",
+    "description": "Uma pergunta divide a capa da Singular: “Superpoder ou superproblema?”. A reportagem sobre o “Protocolo Super-Bebê” abre a revista digital produzida no curso de Jornalismo da Uniso.",
+    "participation": "Design, diagramação, reportagem de capa e coluna de educação financeira.",
+    "credits": "Publicação coletiva da disciplina de Revista Digital e Jornalismo Virtual. Projeto gráfico e diagramação de Larissa Tirabassi.",
+    "cover": {
+      "src": "/editorial/singular.webp",
+      "width": 1138,
+      "height": 1480,
+      "alt": "Capa da revista Singular com ilustração sobre o “Protocolo Super-Bebê”, a reportagem de capa.",
+      "caption": "Capa da revista Singular com ilustração sobre o “Protocolo Super-Bebê”, a reportagem de capa."
+    },
+    "source": "Reportagens/link.docx, apresentação do portfólio, perfil de Larissa no LinkedIn e edição digital.",
+    "images": [],
+    "links": [
+      {
+        "label": "Ler a revista completa",
+        "url": "https://online.fliphtml5.com/bhzwd/prlh/#p=1"
+      }
+    ],
+    "documents": [],
+    "pages": [],
+    "featured": true,
+    "year": "2025"
+  },
+  {
+    "slug": "figurinos-do-teatro-das-moncoes",
+    "title": "Os figurinos do Teatro das Monções",
+    "category": "Jornalismo",
+    "description": "Antes que o elenco entre em cena, Rosemeire dos Reis acompanha os ensaios e observa como cada ator se move. O perfil publicado na Agência Focas acompanha a costureira nos bastidores do teatro de Porto Feliz.",
+    "participation": "Coautoria da reportagem.",
+    "credits": "Texto de Larissa Tirabassi, Marizete Resende, Mateus Teixeira e Ítalo Gabriel. Fotografia de cena de Thaís Giovanna. Retrato de arquivo pessoal.",
+    "cover": {
+      "src": "/editorial/rosemeire.webp",
+      "width": 1110,
+      "height": 1480,
+      "alt": "Rosemeire dos Reis sentada diante de uma cortina amarela.",
+      "caption": "Rosemeire dos Reis. Arquivo pessoal da figurinista."
+    },
+    "source": "Original da reportagem no Drive e publicação na Agência Focas.",
+    "images": [
+      {
+        "src": "/editorial/figurinos.webp",
+        "width": 945,
+        "height": 540,
+        "alt": "Duas atrizes em cena com figurinos rosa e azul confeccionados por Rosemeire dos Reis.",
+        "caption": "Figurinos de Rosemeire dos Reis para o grupo Saindo do Conto. Fotografia de Thaís Giovanna."
+      },
+      {
+        "src": "/editorial/rosemeire.webp",
+        "width": 1110,
+        "height": 1480,
+        "alt": "Rosemeire dos Reis sentada diante de uma cortina amarela.",
+        "caption": "Rosemeire dos Reis. Arquivo pessoal da figurinista."
+      }
+    ],
+    "links": [
+      {
+        "label": "Ler na Agência Focas",
+        "url": "https://focas.uniso.br/index.php/2026/06/09/figurinista-ajuda-a-manter-viva-a-tradicao-do-espetaculo-teatro-das-moncoes-em-porto-feliz/"
+      }
+    ],
+    "documents": [],
+    "pages": [],
+    "featured": true,
+    "year": "2026",
+    "date": "9 de junho de 2026",
+    "vehicle": "Agência Focas · Jornalismo Uniso",
+    "headline": "Figurinista ajuda a manter viva a tradição do espetáculo Teatro das Monções em Porto Feliz"
+  },
+  {
+    "slug": "esporotricose-em-sorocaba",
+    "title": "Esporotricose em Sorocaba",
+    "category": "Jornalismo",
+    "description": "A reportagem acompanha a evolução dos registros municipais entre 2023 e 2025 e ouve profissionais de saúde e uma moradora que passou pelo tratamento.",
+    "participation": "Apuração de dados e redação em coautoria.",
+    "credits": "Texto de Larissa Tirabassi e Marizete Resende para a Agência Focas, na disciplina de Jornalismo Especializado.",
+    "cover": {
+      "src": "/editorial/esporotricose.webp",
+      "width": 498,
+      "height": 622,
+      "alt": "Gráfico da reportagem com o crescimento de casos humanos e animais de 2023 a 2025.",
+      "caption": "Gráfico publicado na Agência Focas com dados da Secretaria Municipal da Saúde de Sorocaba."
+    },
+    "source": "Reportagens/link.docx e publicação na Agência Focas.",
+    "images": [],
+    "links": [
+      {
+        "label": "Ler na Agência Focas",
+        "url": "https://focas.uniso.br/index.php/2026/03/27/avanco-da-esporotricose-casos-em-humanos-saltam-960-em-sorocaba/"
+      }
+    ],
+    "documents": [],
+    "pages": [],
+    "featured": false,
+    "year": "2026",
+    "date": "27 de março de 2026",
+    "vehicle": "Agência Focas · Jornalismo Uniso",
+    "headline": "Avanço da esporotricose: casos em humanos saltam 960% em Sorocaba"
+  },
+  {
+    "slug": "revista-cosmos",
+    "title": "Revista Cosmos",
+    "category": "Design",
+    "description": "Uma revista de oito páginas sobre as perguntas que o céu desperta. O número de estreia passa pelo cinturão de Órion, pelos buracos negros e pelos limites do universo.",
+    "participation": "Criação, edição e projeto gráfico no primeiro semestre de Jornalismo.",
+    "credits": "Criação da publicação e editoria de Larissa Tirabassi.",
+    "cover": {
+      "src": "/editorial/cosmos-01.webp",
+      "width": 1024,
+      "height": 1449,
+      "alt": "Cosmos, página 1. Capa da revista com uma nebulosa colorida.",
+      "caption": "Cosmos, página 1. Capa da revista com uma nebulosa colorida."
+    },
+    "source": "PDF original da Revista Cosmos no Drive, portfólio anterior e apresentação do portfólio.",
+    "images": [
+      {
+        "src": "/editorial/cosmos-impresso.webp",
+        "width": 1017,
+        "height": 1480,
+        "alt": "Exemplar impresso da revista Cosmos fotografado sobre uma superfície escura.",
+        "caption": "Exemplar impresso da revista Cosmos fotografado sobre uma superfície escura."
+      }
+    ],
+    "links": [],
+    "documents": [
+      {
+        "label": "Abrir PDF original · 758 KB",
+        "url": "/editorial/cosmos.pdf"
+      }
+    ],
+    "pages": [
+      {
+        "src": "/editorial/cosmos-01.webp",
+        "width": 1024,
+        "height": 1449,
+        "alt": "Cosmos, página 1. Capa da revista com uma nebulosa colorida.",
+        "caption": "Cosmos, página 1. Capa da revista com uma nebulosa colorida."
+      },
+      {
+        "src": "/editorial/cosmos-02.webp",
+        "width": 1024,
+        "height": 1449,
+        "alt": "Cosmos, página 2. As três Marias em três retratos.",
+        "caption": "Cosmos, página 2. As três Marias em três retratos."
+      },
+      {
+        "src": "/editorial/cosmos-03.webp",
+        "width": 1024,
+        "height": 1449,
+        "alt": "Cosmos, página 3. Índice da edição.",
+        "caption": "Cosmos, página 3. Índice da edição."
+      },
+      {
+        "src": "/editorial/cosmos-04.webp",
+        "width": 1024,
+        "height": 1449,
+        "alt": "Cosmos, página 4. As Três Marias, um cinturão celestial na noite.",
+        "caption": "Cosmos, página 4. As Três Marias, um cinturão celestial na noite."
+      },
+      {
+        "src": "/editorial/cosmos-05.webp",
+        "width": 1024,
+        "height": 1449,
+        "alt": "Cosmos, página 5. Buracos negros, portais para o desconhecido.",
+        "caption": "Cosmos, página 5. Buracos negros, portais para o desconhecido."
+      },
+      {
+        "src": "/editorial/cosmos-06.webp",
+        "width": 1024,
+        "height": 1449,
+        "alt": "Cosmos, página 6. O paradoxo da floresta negra.",
+        "caption": "Cosmos, página 6. O paradoxo da floresta negra."
+      },
+      {
+        "src": "/editorial/cosmos-07.webp",
+        "width": 1024,
+        "height": 1449,
+        "alt": "Cosmos, página 7. Onde está a borda do universo?.",
+        "caption": "Cosmos, página 7. Onde está a borda do universo?."
+      },
+      {
+        "src": "/editorial/cosmos-08.webp",
+        "width": 1024,
+        "height": 1449,
+        "alt": "Cosmos, página 8. Contracapa com a assinatura Cosmos.",
+        "caption": "Cosmos, página 8. Contracapa com a assinatura Cosmos."
+      }
+    ],
+    "featured": false,
+    "year": "2023"
+  },
+  {
+    "slug": "o-que-porto-feliz-me-conta",
+    "title": "O que Porto Feliz me conta?",
+    "category": "Design",
+    "description": "Neste livreto, Porto Feliz ganha voz para contar, em versos, a origem do seu nome, a história da padroeira e a receita do cearense. As ilustrações acompanham a passagem de uma memória à outra.",
+    "participation": "Design gráfico, ilustração e diagramação.",
+    "credits": "Larissa Tirabassi assina o projeto visual. Lara Camargo, redação e pesquisa histórica. Mateus Teixeira, redação e revisão. Marizete Resende, pesquisa e apoio à revisão e à escrita.",
+    "cover": {
+      "src": "/editorial/porto-01.webp",
+      "width": 1019,
+      "height": 1440,
+      "alt": "O que Porto Feliz me conta?, página 1. Capa ilustrada com praça, igreja e banco.",
+      "caption": "O que Porto Feliz me conta?, página 1. Capa ilustrada com praça, igreja e banco."
+    },
+    "source": "PDF original no Drive, expediente na página 12 e entrevista publicada pela Agência Focas.",
+    "images": [],
+    "links": [
+      {
+        "label": "Ler sobre a criação na Agência Focas",
+        "url": "https://focas.uniso.br/index.php/2025/05/30/o-que-porto-me-conta-futuros-jornalistas-resgatam-essencia-de-porto-feliz-transformando-a-em-personagem/"
+      }
+    ],
+    "documents": [
+      {
+        "label": "Abrir PDF original no Drive · 52 MB",
+        "url": "https://drive.google.com/file/d/1lddb3Qe0T4UBHLJ4si1ueV8E2NJyFvEd/view"
+      }
+    ],
+    "pages": [
+      {
+        "src": "/editorial/porto-01.webp",
+        "width": 1019,
+        "height": 1440,
+        "alt": "O que Porto Feliz me conta?, página 1. Capa ilustrada com praça, igreja e banco.",
+        "caption": "O que Porto Feliz me conta?, página 1. Capa ilustrada com praça, igreja e banco."
+      },
+      {
+        "src": "/editorial/porto-02.webp",
+        "width": 1019,
+        "height": 1440,
+        "alt": "O que Porto Feliz me conta?, página 2. Paisagem da gruta.",
+        "caption": "O que Porto Feliz me conta?, página 2. Paisagem da gruta."
+      },
+      {
+        "src": "/editorial/porto-03.webp",
+        "width": 1019,
+        "height": 1440,
+        "alt": "O que Porto Feliz me conta?, página 3. Apresentação da primeira edição.",
+        "caption": "O que Porto Feliz me conta?, página 3. Apresentação da primeira edição."
+      },
+      {
+        "src": "/editorial/porto-04.webp",
+        "width": 1019,
+        "height": 1440,
+        "alt": "O que Porto Feliz me conta?, página 4. Poema de abertura.",
+        "caption": "O que Porto Feliz me conta?, página 4. Poema de abertura."
+      },
+      {
+        "src": "/editorial/porto-05.webp",
+        "width": 1019,
+        "height": 1440,
+        "alt": "O que Porto Feliz me conta?, página 5. Sumário.",
+        "caption": "O que Porto Feliz me conta?, página 5. Sumário."
+      },
+      {
+        "src": "/editorial/porto-06.webp",
+        "width": 1019,
+        "height": 1440,
+        "alt": "O que Porto Feliz me conta?, página 6. Araritaguaba.",
+        "caption": "O que Porto Feliz me conta?, página 6. Araritaguaba."
+      },
+      {
+        "src": "/editorial/porto-07.webp",
+        "width": 1019,
+        "height": 1440,
+        "alt": "O que Porto Feliz me conta?, página 7. A Padroeira.",
+        "caption": "O que Porto Feliz me conta?, página 7. A Padroeira."
+      },
+      {
+        "src": "/editorial/porto-08.webp",
+        "width": 1019,
+        "height": 1440,
+        "alt": "O que Porto Feliz me conta?, página 8. Padre Anchieta.",
+        "caption": "O que Porto Feliz me conta?, página 8. Padre Anchieta."
+      },
+      {
+        "src": "/editorial/porto-09.webp",
+        "width": 1019,
+        "height": 1440,
+        "alt": "O que Porto Feliz me conta?, página 9. Cearense.",
+        "caption": "O que Porto Feliz me conta?, página 9. Cearense."
+      },
+      {
+        "src": "/editorial/porto-10.webp",
+        "width": 1019,
+        "height": 1440,
+        "alt": "O que Porto Feliz me conta?, página 10. Receita do cearense.",
+        "caption": "O que Porto Feliz me conta?, página 10. Receita do cearense."
+      },
+      {
+        "src": "/editorial/porto-11.webp",
+        "width": 1019,
+        "height": 1440,
+        "alt": "O que Porto Feliz me conta?, página 11. Despedida.",
+        "caption": "O que Porto Feliz me conta?, página 11. Despedida."
+      },
+      {
+        "src": "/editorial/porto-12.webp",
+        "width": 1019,
+        "height": 1440,
+        "alt": "O que Porto Feliz me conta?, página 12. Agradecimentos e créditos.",
+        "caption": "O que Porto Feliz me conta?, página 12. Agradecimentos e créditos."
+      },
+      {
+        "src": "/editorial/porto-13.webp",
+        "width": 1019,
+        "height": 1440,
+        "alt": "O que Porto Feliz me conta?, página 13. Reconhecimento ao apoio cultural.",
+        "caption": "O que Porto Feliz me conta?, página 13. Reconhecimento ao apoio cultural."
+      },
+      {
+        "src": "/editorial/porto-14.webp",
+        "width": 1019,
+        "height": 1440,
+        "alt": "O que Porto Feliz me conta?, página 14. Marcador de página do livreto.",
+        "caption": "O que Porto Feliz me conta?, página 14. Marcador de página do livreto."
+      },
+      {
+        "src": "/editorial/porto-15.webp",
+        "width": 1019,
+        "height": 1440,
+        "alt": "O que Porto Feliz me conta?, página 15. Poema de encerramento.",
+        "caption": "O que Porto Feliz me conta?, página 15. Poema de encerramento."
+      },
+      {
+        "src": "/editorial/porto-16.webp",
+        "width": 1019,
+        "height": 1440,
+        "alt": "O que Porto Feliz me conta?, página 16. Contracapa com paisagem de Porto Feliz.",
+        "caption": "O que Porto Feliz me conta?, página 16. Contracapa com paisagem de Porto Feliz."
+      }
+    ],
+    "featured": false,
+    "year": "2025"
+  },
+  {
+    "slug": "cinema-na-estacao-paula-souza",
+    "title": "Cinema na Estação Paula Souza",
+    "category": "Jornalismo",
+    "description": "Uma sessão gratuita deu aos estudantes de cinema da região a oportunidade de apresentar seus curtas ao público de Sorocaba. A pauta foi publicada na editoria Sintonia do Metropolitano.",
+    "participation": "Redação do texto sobre a sessão de cinema.",
+    "credits": "Matéria de Larissa Tirabassi conforme o portfólio da autora. Reprodução da página do Metropolitano.",
+    "cover": {
+      "src": "/editorial/cinema.webp",
+      "width": 1150,
+      "height": 1480,
+      "alt": "Página 8 do Metropolitano, com a matéria sobre a sessão de cinema na Estação Paula Souza.",
+      "caption": "Editoria Sintonia, Metropolitano, 9 de janeiro de 2025, página 8."
+    },
+    "source": "Portfólio anterior, index.html e img/Fotojornal.jpg.",
+    "images": [
+      {
+        "src": "/editorial/cinema.webp",
+        "width": 1150,
+        "height": 1480,
+        "alt": "Página 8 do Metropolitano, com a matéria sobre a sessão de cinema na Estação Paula Souza.",
+        "caption": "Editoria Sintonia, Metropolitano, 9 de janeiro de 2025, página 8."
+      }
+    ],
+    "links": [],
+    "documents": [],
+    "pages": [],
+    "featured": false,
+    "year": "2025",
+    "date": "9 de janeiro de 2025",
+    "vehicle": "Metropolitano · Sintonia",
+    "headline": "Estação Paula Souza terá noite de cinema no domingo"
+  },
+  {
+    "slug": "tribuna-das-moncoes",
+    "title": "Cultura na Tribuna das Monções",
+    "category": "Jornalismo",
+    "description": "A série acompanha o grupo Saindo do Conto, dos ensaios para os espetáculos de Natal à produção de curtas com crianças da rede pública de Porto Feliz.",
+    "participation": "Apuração e redação de três matérias para a editoria de Cultura em novembro de 2024.",
+    "credits": "Textos culturais de Larissa Tirabassi conforme seu portfólio. A reprodução preserva a página do jornal e as matérias vizinhas.",
+    "cover": {
+      "src": "/editorial/tribuna.webp",
+      "width": 709,
+      "height": 1253,
+      "alt": "Página de Cultura da Tribuna das Monções com fotografias do elenco e das crianças do projeto de cinema.",
+      "caption": "Tribuna das Monções, 8 de novembro de 2024, página 11."
+    },
+    "source": "Portfólio anterior e página 11 da edição de 8 de novembro da Tribuna das Monções.",
+    "images": [
+      {
+        "src": "/editorial/tribuna.webp",
+        "width": 709,
+        "height": 1253,
+        "alt": "Página de Cultura da Tribuna das Monções com fotografias do elenco e das crianças do projeto de cinema.",
+        "caption": "Tribuna das Monções, 8 de novembro de 2024, página 11."
+      }
+    ],
+    "links": [],
+    "documents": [],
+    "pages": [],
+    "featured": false,
+    "year": "2024",
+    "vehicle": "Tribuna das Monções · Cultura"
+  },
+  {
+    "slug": "anjos-das-perucas",
+    "title": "Anjos das Perucas",
+    "category": "Audiovisual",
+    "description": "Registro das ações da ONG Anjos das Perucas. O projeto acompanha a organização para além da doação de perucas, incluindo a confecção de fraldas e bonecas de pano para quem passa por tratamento oncológico.",
+    "participation": "Participação nas gravações sobre as ações da ONG.",
+    "credits": "Registro do projeto conforme o portfólio de Larissa Tirabassi.",
+    "cover": {
+      "src": "/editorial/anjos.webp",
+      "width": 1280,
+      "height": 853,
+      "alt": "Identidade da ONG Anjos das Perucas no capô de um veículo.",
+      "caption": "Registro do projeto Anjos das Perucas."
+    },
+    "source": "Portfólio anterior, index.html e img/Perucas.jpg.",
+    "images": [],
+    "links": [],
+    "documents": [],
+    "pages": [],
+    "featured": false
+  },
+  {
+    "slug": "hicampi",
+    "title": "Jornalismo no HiCampi",
+    "category": "Jornalismo",
+    "description": "As Olimpíadas de Paris, a formação universitária de celebridades e os jornalistas da cultura pop foram temas de publicações do HiCampi. A seleção também reúne um registro do encontro com Phelipe Siani na Uniso.",
+    "participation": "Participação em conteúdos para redes sociais apresentados no portfólio de Larissa.",
+    "credits": "Publicações do HiCampi. A divisão das tarefas de texto, fotografia e edição de cada postagem não está identificada.",
+    "cover": {
+      "src": "/editorial/hicampi-olimpiadas.webp",
+      "width": 832,
+      "height": 1280,
+      "alt": "Publicação do HiCampi sobre o impacto das Olimpíadas de Paris nos universitários.",
+      "caption": "Publicação do HiCampi sobre o impacto das Olimpíadas de Paris nos universitários."
+    },
+    "source": "Portfólio anterior, seção Posts nas Redes Sociais e arquivos Post1.jpg, Post2.jpg, Post3.jpg e Fotografia7.jpg.",
+    "images": [
+      {
+        "src": "/editorial/hicampi-olimpiadas.webp",
+        "width": 832,
+        "height": 1280,
+        "alt": "Publicação do HiCampi sobre o impacto das Olimpíadas de Paris nos universitários.",
+        "caption": "Publicação do HiCampi sobre o impacto das Olimpíadas de Paris nos universitários."
+      },
+      {
+        "src": "/editorial/hicampi-diplomas.webp",
+        "width": 937,
+        "height": 1280,
+        "alt": "Publicação do HiCampi sobre diplomas universitários de celebridades.",
+        "caption": "Publicação do HiCampi sobre diplomas universitários de celebridades."
+      },
+      {
+        "src": "/editorial/hicampi-cultura.webp",
+        "width": 834,
+        "height": 1280,
+        "alt": "Publicação do HiCampi sobre jornalistas na cultura pop.",
+        "caption": "Publicação do HiCampi sobre jornalistas na cultura pop."
+      },
+      {
+        "src": "/editorial/hicampi-entrevista.webp",
+        "width": 1480,
+        "height": 1110,
+        "alt": "Registro de Phelipe Siani em um evento da Uniso.",
+        "caption": "Registro de Phelipe Siani em um evento da Uniso."
+      }
+    ],
+    "links": [],
+    "documents": [],
+    "pages": [],
+    "featured": false
+  },
+  {
+    "slug": "fotografia-de-campanha",
+    "title": "Fotografia de campanha",
+    "category": "Fotografia",
+    "description": "Retratos feitos durante encontros de campanha. A cobertura reuniu comícios, atividades públicas e conversas com eleitores.",
+    "participation": "Cobertura fotográfica dos eventos da campanha.",
+    "credits": "Fotografia de Larissa Tirabassi.",
+    "cover": {
+      "src": "/editorial/cobertura-02.webp",
+      "width": 1110,
+      "height": 1480,
+      "alt": "Retrato de três participantes em um evento da campanha.",
+      "caption": "Retrato de três participantes em um evento da campanha."
+    },
+    "source": "Relato em primeira pessoa no portfólio anterior e fotografias da sua galeria.",
+    "images": [
+      {
+        "src": "/editorial/cobertura-01.webp",
+        "width": 1110,
+        "height": 1480,
+        "alt": "Duas pessoas posam para um retrato durante um encontro.",
+        "caption": "Duas pessoas posam para um retrato durante um encontro."
+      },
+      {
+        "src": "/editorial/cobertura-02.webp",
+        "width": 1110,
+        "height": 1480,
+        "alt": "Retrato de três participantes em um evento da campanha.",
+        "caption": "Retrato de três participantes em um evento da campanha."
+      }
+    ],
+    "links": [],
+    "documents": [],
+    "pages": [],
+    "featured": false
+  }
+]

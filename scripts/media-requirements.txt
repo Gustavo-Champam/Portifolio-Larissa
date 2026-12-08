@@ -1,0 +1,3 @@
+Pillow>=10.4,<14
+rawpy>=0.25,<1
+imageio-ffmpeg>=0.6,<1

@@ -1,0 +1,3 @@
+# Catálogo de conteúdo
+Fontes estruturadas: src/content/stories.json (publicações) e src/content/media.json (acervo). O catálogo TypeScript agrega as duas fontes e as fotos de capa. Os registros documentam descrição, créditos, participação, fontes, imagens, vídeos e links quando disponíveis. O portfólio anterior, PDF de apresentação e acervo recente foram aproveitados no trabalho anterior; os originais ficam em ../../work.
+Categorias: Jornalismo, Audiovisual, Fotografia, Design e Marketing. Não afirmar autoria integral em trabalhos coletivos; verificar permissões para uso externo de materiais profissionais. Singular tem link externo; Cosmos e livreto têm visualizador; o PDF pesado do livreto permanece externo. Não há currículo confirmado para disponibilizar.

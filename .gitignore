@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.env*.local
+
+# Local outputs and secrets
+docs/validation/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.log
+.vercel/
+.DS_Store
