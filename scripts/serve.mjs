@@ -1,4 +1,5 @@
 import http from 'node:http';
+import {createGzip} from 'node:zlib';
 import {createReadStream} from 'node:fs';
 import {stat} from 'node:fs/promises';
 import path from 'node:path';
@@ -25,9 +26,18 @@ const server=http.createServer(async(req,res)=>{
     if(first>last||first>=size){res.writeHead(416,{'Content-Range':'bytes */'+size}).end();return}
     headers['Content-Range']='bytes '+first+'-'+last+'/'+size;status=206;
   }
-  res.writeHead(status,{...headers,'Content-Length':last-first+1});
+  const textAsset=/^(text\/|application\/(?:json|xml))/.test(headers['Content-Type']);
+  const gzip=status===200 && textAsset && size>1024 && /\bgzip\b/.test(req.headers['accept-encoding']||'');
+  if(textAsset)headers.Vary='Accept-Encoding';
+  if(gzip)headers['Content-Encoding']='gzip';
+  else headers['Content-Length']=last-first+1;
+  res.writeHead(status,headers);
   if(req.method==='HEAD'||!size){res.end();return}
-  const stream=createReadStream(target,{start:first,end:last});stream.on('error',()=>res.destroy());res.on('close',()=>stream.destroy());stream.pipe(res);
+  const stream=createReadStream(target,{start:first,end:last});
+  stream.on('error',()=>res.destroy());
+  res.on('close',()=>stream.destroy());
+  if(gzip)stream.pipe(createGzip()).pipe(res);
+  else stream.pipe(res);
  }catch{
   if(!res.headersSent){res.writeHead(404,{'Content-Type':'text/html; charset=utf-8'});const stream=createReadStream(path.join(root,'404.html'));stream.on('error',()=>res.end('Página não encontrada'));stream.pipe(res)}
  }

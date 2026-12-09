@@ -3,7 +3,7 @@ const base=new URL(process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTIO
 const data=async file=>JSON.parse(await readFile(new URL('../src/content/'+file,import.meta.url),'utf8'));
 const stories=await data('stories.json'), media=await data('media.json');
 const slugs=[...stories.map(s=>s.slug),...Object.keys(media)];
-const paths=['/','/projetos/','/sobre/','/contato/',...['jornalismo','audiovisual','fotografia','design','marketing'].map(x=>'/projetos/categoria/'+x+'/'),...slugs.map(x=>'/projetos/'+x+'/')];
+const paths=['/','/projetos/','/sobre/','/contato/','/projetos/eventos/',...['jornalismo','audiovisual','fotografia','design','marketing'].map(x=>'/projetos/categoria/'+x+'/'),...slugs.map(x=>'/projetos/'+x+'/')];
 const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+paths.map(p=>'<url><loc>'+new URL(p,base).href+'</loc></url>').join('')+'</urlset>\n';
 await writeFile(new URL('../out/sitemap.xml',import.meta.url),sitemap);
 await writeFile(new URL('../out/robots.txt',import.meta.url),'User-agent: *\nAllow: /\nSitemap: '+new URL('/sitemap.xml',base).href+'\n');

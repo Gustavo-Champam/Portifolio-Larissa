@@ -3,7 +3,7 @@
     "title": "Basquete em dois tempos",
     "category": "Fotografia",
     "year": "2024",
-    "description": "Uma quadra ao ar livre no fim da tarde e um jogo sub-19 no ginásio. A seleção acompanha o basquete em dois dias de maio, alternando o gesto de quem arremessa com a espera de quem marca.",
+    "description": "Fotografei o basquete em dois dias de maio. Na quadra aberta, acompanhei os saltos em contraluz. No ginásio, segui as disputas pela bola durante uma partida sub-19.",
     "credit": "Fotografia de Larissa Tirabassi. Registros de 11 e 12 de maio de 2024.",
     "cover": {
       "src": "/media/basquete/01.webp",
@@ -112,7 +112,7 @@
   "anime-arts": {
     "title": "Anime Arts",
     "category": "Fotografia",
-    "description": "Entre as bancas e os corredores do Anime Arts, os figurinos viram assunto e motivo para um retrato. A cobertura reúne encontros, poses e detalhes do evento.",
+    "description": "Percorri o Anime Arts com a câmera. Entre as bancas e os corredores, fotografei os encontros, as poses e os detalhes dos figurinos.",
     "credit": "Fotografia de Larissa Tirabassi.",
     "cover": {
       "src": "/media/anime-arts/01.webp",
@@ -211,7 +211,7 @@
   "fazenda-ipanema": {
     "title": "Estrada da Fazenda Ipanema",
     "category": "Fotografia",
-    "description": "A estrada de terra, as copas das árvores e uma figura ao longe compõem este registro do caminho da Fazenda Ipanema.",
+    "description": "Na estrada da Fazenda Ipanema, enquadrei uma figura ao longe entre a terra e as copas das árvores.",
     "credit": "Fotografia de Larissa Tirabassi.",
     "cover": {
       "src": "/media/fazenda-ipanema/01.webp",
@@ -240,7 +240,7 @@
   "ativa-laser": {
     "title": "Ativa Laser em campanha",
     "category": "Marketing",
-    "description": "Anúncios de equipamentos de gravação e corte a laser. Nas peças de ABRILhante seu negócio, a fotografia do produto divide a atenção com o preço e a chamada da campanha.",
+    "description": "Criei peças para campanhas de equipamentos de corte e gravação a laser. Aqui mostro anúncios de Natal e da campanha ABRILhante seu negócio.",
     "credit": "Criação de peças para campanhas da Ativa Laser, no trabalho de Larissa como auxiliar de marketing.",
     "cover": {
       "src": "/media/ativa-laser/01.webp",
@@ -314,13 +314,44 @@
         "thumbHeight": 720
       }
     ],
-    "videos": []
+    "videos": [],
+    "series": [
+      {
+        "title": "Campanha de Natal",
+        "images": [
+          {
+            "src": "/media/ativa-laser/natal2.webp",
+            "thumb": "/media/ativa-laser/natal2-sm.webp",
+            "width": 1080,
+            "height": 1350,
+            "alt": "Peça da campanha de Natal para o equipamento Desktop Fiber.",
+            "source": "Design/Anúncios/Natal/NATAL- Post para Instagram  (1).png"
+          },
+          {
+            "src": "/media/ativa-laser/natal1.webp",
+            "thumb": "/media/ativa-laser/natal1-sm.webp",
+            "width": 1080,
+            "height": 1350,
+            "alt": "Peça da campanha de Natal para o equipamento Fiber Mini.",
+            "source": "Design/Anúncios/Natal/4.png"
+          },
+          {
+            "src": "/media/ativa-laser/natal0.webp",
+            "thumb": "/media/ativa-laser/natal0-sm.webp",
+            "width": 1080,
+            "height": 1350,
+            "alt": "Peça da campanha de Natal para o equipamento Fiber Split.",
+            "source": "Design/Anúncios/Natal/5.png"
+          }
+        ]
+      }
+    ]
   },
   "assecex": {
-    "title": "Assecex nas redes",
+    "title": "Assecex no LinkedIn e Instagram",
     "category": "Marketing",
-    "description": "Peças para as redes sociais da Assecex apresentam temas de comércio exterior em português. Portos, navios e um mapa da América Latina dão contexto visual às chamadas.",
-    "credit": "Trabalhos para redes sociais apresentados por Larissa Tirabassi em seu portfólio.",
+    "description": "Na Assecex, criei conteúdo e programei publicações para LinkedIn e Instagram. Nesta seleção, reúno peças sobre transporte de cargas, acordos comerciais e financiamento para exportadores.",
+    "credit": "Comunicação digital da Assecex Comércio Exterior.",
     "cover": {
       "src": "/media/assecex/01.webp",
       "thumb": "/media/assecex/01-sm.webp",
@@ -351,14 +382,61 @@
         "source": "Marketing/Assecex/IMG_0684.PNG",
         "thumbWidth": 575,
         "thumbHeight": 720
+      },
+      {
+        "src": "/media/assecex/img_0675.webp",
+        "thumb": "/media/assecex/img_0675-sm.webp",
+        "alt": "Importação de blocos de montar, ilustrada com uma construção colorida.",
+        "width": 1170,
+        "height": 1447,
+        "source": "IMG_0675.PNG"
+      },
+      {
+        "src": "/media/assecex/img_0677.webp",
+        "thumb": "/media/assecex/img_0677-sm.webp",
+        "alt": "Cross-docking, com fotografia das cargas separadas no armazém.",
+        "width": 1170,
+        "height": 1457,
+        "source": "IMG_0677.PNG"
+      },
+      {
+        "src": "/media/assecex/img_0678.webp",
+        "thumb": "/media/assecex/img_0678-sm.webp",
+        "alt": "Transporte aéreo ou marítimo: escolha do modal para o embarque.",
+        "width": 1170,
+        "height": 1454,
+        "source": "IMG_0678.PNG"
+      },
+      {
+        "src": "/media/assecex/img_0679.webp",
+        "thumb": "/media/assecex/img_0679-sm.webp",
+        "alt": "Tendências globais para o comércio exterior em 2026.",
+        "width": 1170,
+        "height": 1453,
+        "source": "IMG_0679.PNG"
+      },
+      {
+        "src": "/media/assecex/img_0682.webp",
+        "thumb": "/media/assecex/img_0682-sm.webp",
+        "alt": "ACC e ACE: financiamento para exportadores.",
+        "width": 1170,
+        "height": 1441,
+        "source": "IMG_0682.PNG"
       }
     ],
-    "videos": []
+    "videos": [],
+    "participation": "Criei conteúdo, agendei postagens e acompanhei as interações com o público.",
+    "links": [
+      {
+        "label": "Assecex no LinkedIn",
+        "url": "https://www.linkedin.com/company/assecex-comercioexterior"
+      }
+    ]
   },
   "endomarketing": {
-    "title": "Junho Vermelho",
+    "title": "Comunicação interna na Ativa Laser",
     "category": "Marketing",
-    "description": "A campanha de comunicação interna da Ativa Laser usa a forma de uma gota de sangue para abrir uma conversa sobre doação. A peça organiza motivos para doar em uma coluna curta, junto à imagem.",
+    "description": "Reuni peças de comunicação interna da Ativa Laser, da campanha de doação de sangue à homenagem do Dia da Mulher e ao guia da credencial do Sesc.",
     "credit": "Peça do acervo de endomarketing de Larissa Tirabassi para a Ativa Laser.",
     "cover": {
       "src": "/media/endomarketing/01.webp",
@@ -380,6 +458,22 @@
         "source": "Marketing/Endomarketing/Campanhas de conscientização/Linkedln post estou à procura de emprego moderno fotográfico azul e branco.png",
         "thumbWidth": 720,
         "thumbHeight": 720
+      },
+      {
+        "src": "/media/endomarketing/endo7.webp",
+        "thumb": "/media/endomarketing/endo7-sm.webp",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Peça da Ativa Laser para o Dia da Mulher, com retrato coletivo da equipe.",
+        "source": "Marketing/Endomarketing/Campanhas de conscientização/Mulheres (1).png"
+      },
+      {
+        "src": "/media/endomarketing/panfleto0.webp",
+        "thumb": "/media/endomarketing/panfleto0-sm.webp",
+        "width": 1046,
+        "height": 1480,
+        "alt": "Panfleto em colunas com orientações sobre a credencial do Sesc para funcionários.",
+        "source": "Design/Panfleto/CREDENCIAL SESC GRATUITA – FUNCIONÁRIOS A Credencial do SESC é gratuita e válida por até 2 anos. Funcionários do comércio podem aproveitar academia, lazer, shows, cursos e muito mais. 👤 Quem pode.png"
       }
     ],
     "videos": []
@@ -387,7 +481,7 @@
   "cagado-da-serra": {
     "title": "Cágado da Serra",
     "category": "Audiovisual",
-    "description": "Três registros de campo para o documentário Cágado da Serra acompanham a equipe entre uma trilha e um curso d’água.",
+    "description": "Selecionei três registros de campo do documentário Cágado da Serra. Os trechos acompanham a equipe entre a trilha e o curso d’água.",
     "credit": "Imagens de campo reunidas por Larissa no acervo do documentário.",
     "cover": {
       "src": "/media/cagado-da-serra/01.webp",
@@ -461,7 +555,7 @@
   "videos-para-instagram": {
     "title": "Vídeos para Instagram",
     "category": "Audiovisual",
-    "description": "Dois vídeos em formato vertical trabalham a conversa direta com quem está do outro lado da tela. Um aborda conscientização em saúde na Ativa Laser e o outro divulga uma transmissão sobre gravação a laser.",
+    "description": "Separei dois vídeos verticais que mostram usos diferentes do Instagram na Ativa Laser. Um trata de conscientização em saúde e o outro convida para uma transmissão sobre gravação a laser.",
     "credit": "Produções para redes sociais selecionadas por Larissa Tirabassi.",
     "cover": {
       "src": "/media/videos-para-instagram/01.webp",
@@ -515,10 +609,10 @@
     ]
   },
   "paineis-de-led": {
-    "title": "Expo Print em LED",
+    "title": "Vídeo para painel de LED na Expo Print",
     "category": "Audiovisual",
-    "description": "Na Expo Print, Larissa acompanhou a feira com captação, edição e publicação em tempo real. Este registro mostra uma das aplicações do audiovisual institucional em um painel de LED.",
-    "credit": "Larissa Tirabassi relata a produção dos vídeos institucionais exibidos nos painéis da feira.",
+    "description": "Eu acompanhei a Expo Print com captação, edição e publicação em tempo real. Também produzi vídeos institucionais para os painéis de LED da feira. Aqui mostro um deles em exibição.",
+    "credit": "Produção audiovisual para a Ativa Laser.",
     "cover": {
       "src": "/media/paineis-de-led/01.webp",
       "thumb": "/media/paineis-de-led/01-sm.webp",
@@ -550,13 +644,15 @@
         "title": "Registro do painel",
         "source": "https://drive.google.com/file/d/1-q4KRfK3YA6cDyBuEIKRXU8MSwu5rddZ/view"
       }
-    ]
+    ],
+    "collection": "eventos",
+    "summary": "Eu acompanhei a Expo Print e produzi vídeos para os painéis de LED da feira."
   },
   "catalogo-ativa-laser": {
     "title": "Catálogo Ativa Laser",
     "category": "Design",
     "year": "2026",
-    "description": "Publicação de 16 páginas para apresentar equipamentos de tecnologia laser. A capa em preto e vermelho dá lugar a páginas de produto com imagens das máquinas e informações técnicas.",
+    "description": "Selecionei páginas do catálogo de equipamentos da Ativa Laser. A publicação tem 16 páginas e combina fotografias das máquinas com suas informações técnicas.",
     "credit": "Material de design do acervo de Larissa Tirabassi para a Ativa Laser.",
     "links": [
       {
@@ -604,6 +700,270 @@
         "source": "https://drive.google.com/file/d/1CBxJQLbzlDNjBtFW7Vl7MTfvczazdtyV/view · p. 6",
         "thumbWidth": 509,
         "thumbHeight": 720
+      }
+    ],
+    "videos": []
+  },
+  "ativa-laser-day": {
+    "title": "Ativa Laser Day · evento corporativo",
+    "category": "Fotografia",
+    "description": "Fotografei o Ativa Laser Day, um evento corporativo. Acompanhei as apresentações do palco e também me voltei para a plateia, para registrar as perguntas e as reações de quem participava.",
+    "credit": "Fotografia de Larissa Tirabassi. Peças de divulgação do acervo da equipe da Ativa Laser.",
+    "cover": {
+      "src": "/media/ativa-laser-day/day49.webp",
+      "thumb": "/media/ativa-laser-day/day49-sm.webp",
+      "width": 1480,
+      "height": 987,
+      "alt": "Dois participantes conversam ao microfone diante da tela do evento.",
+      "source": "Marketing/Eventos/Ativa Laser Day/IMG_1998.JPG"
+    },
+    "images": [
+      {
+        "src": "/media/ativa-laser-day/day49.webp",
+        "thumb": "/media/ativa-laser-day/day49-sm.webp",
+        "width": 1480,
+        "height": 987,
+        "alt": "Dois participantes conversam ao microfone diante da tela do evento.",
+        "source": "Marketing/Eventos/Ativa Laser Day/IMG_1998.JPG"
+      },
+      {
+        "src": "/media/ativa-laser-day/day10.webp",
+        "thumb": "/media/ativa-laser-day/day10-sm.webp",
+        "width": 987,
+        "height": 1480,
+        "alt": "Fileiras de participantes acompanham a apresentação.",
+        "source": "Marketing/Eventos/Ativa Laser Day/IMG_1601.JPG"
+      },
+      {
+        "src": "/media/ativa-laser-day/day102.webp",
+        "thumb": "/media/ativa-laser-day/day102-sm.webp",
+        "width": 987,
+        "height": 1480,
+        "alt": "Um celular enquadra o palco durante a palestra.",
+        "source": "Marketing/Eventos/Ativa Laser Day/IMG_2224.JPG"
+      },
+      {
+        "src": "/media/ativa-laser-day/day24.webp",
+        "thumb": "/media/ativa-laser-day/day24-sm.webp",
+        "width": 987,
+        "height": 1480,
+        "alt": "Apresentação ao microfone ao lado de uma mesa com equipamentos.",
+        "source": "Marketing/Eventos/Ativa Laser Day/IMG_1631.JPG"
+      },
+      {
+        "src": "/media/ativa-laser-day/day132.webp",
+        "thumb": "/media/ativa-laser-day/day132-sm.webp",
+        "width": 987,
+        "height": 1480,
+        "alt": "Palestrante de blazer fala diante do telão.",
+        "source": "Marketing/Eventos/Ativa Laser Day/IMG_2450.JPG"
+      },
+      {
+        "src": "/media/ativa-laser-day/img_1599.webp",
+        "thumb": "/media/ativa-laser-day/img_1599-sm.webp",
+        "alt": "Participantes na plateia levantam a mão durante uma apresentação.",
+        "width": 987,
+        "height": 1480,
+        "source": "IMG_1599.JPG"
+      },
+      {
+        "src": "/media/ativa-laser-day/img_1893.webp",
+        "thumb": "/media/ativa-laser-day/img_1893-sm.webp",
+        "alt": "Vista lateral do público e do palestrante em frente à sala.",
+        "width": 1480,
+        "height": 987,
+        "source": "IMG_1893.JPG"
+      },
+      {
+        "src": "/media/ativa-laser-day/img_1966.webp",
+        "thumb": "/media/ativa-laser-day/img_1966-sm.webp",
+        "alt": "Detalhe da mesa de café preparada para o encontro.",
+        "width": 987,
+        "height": 1480,
+        "source": "IMG_1966.JPG"
+      },
+      {
+        "src": "/media/ativa-laser-day/img_2234.webp",
+        "thumb": "/media/ativa-laser-day/img_2234-sm.webp",
+        "alt": "Palestrante diante da projeção durante a programação do Ativa Laser Day.",
+        "width": 987,
+        "height": 1480,
+        "source": "IMG_2234.JPG"
+      }
+    ],
+    "videos": [],
+    "series": [
+      {
+        "title": "Divulgação das palestras",
+        "images": [
+          {
+            "src": "/media/ativa-laser-day/arte2.webp",
+            "thumb": "/media/ativa-laser-day/arte2-sm.webp",
+            "width": 1080,
+            "height": 1350,
+            "alt": "Cartaz do Ativa Laser Day sobre Método Green.",
+            "source": "Marketing/Eventos/Ativa Laser Day/Designs/WhatsApp Image 2026-12-08 at 08.23.16 (2).jpeg"
+          },
+          {
+            "src": "/media/ativa-laser-day/arte3.webp",
+            "thumb": "/media/ativa-laser-day/arte3-sm.webp",
+            "width": 1080,
+            "height": 1350,
+            "alt": "Cartaz da palestra sobre IA e impressão 3D.",
+            "source": "Marketing/Eventos/Ativa Laser Day/Designs/WhatsApp Image 2026-12-08 at 08.23.16 (1).jpeg"
+          },
+          {
+            "src": "/media/ativa-laser-day/arte8.webp",
+            "thumb": "/media/ativa-laser-day/arte8-sm.webp",
+            "width": 1080,
+            "height": 1350,
+            "alt": "Cartaz da palestra sobre IA e automação.",
+            "source": "Marketing/Eventos/Ativa Laser Day/Designs/WhatsApp Image 2026-12-08 at 08.23.15 (2).jpeg"
+          }
+        ]
+      }
+    ],
+    "collection": "eventos"
+  },
+  "laser-experience-brasil": {
+    "title": "Laser Experience Brasil",
+    "category": "Audiovisual",
+    "description": "Do Laser Experience Brasil, escolhi dois registros do encontro: a demonstração de um equipamento e o retrato do grupo diante da programação.",
+    "credit": "Seleção da pasta Laser Experience Brasil no acervo de eventos de Larissa Tirabassi.",
+    "cover": {
+      "src": "/media/laser-experience-brasil/laser5.webp",
+      "thumb": "/media/laser-experience-brasil/laser5-sm.webp",
+      "width": 1110,
+      "height": 1480,
+      "alt": "Grupo reunido diante da programação do Laser Experience Brasil.",
+      "source": "Marketing/Eventos/Laser Experience Brasil/4.jpeg"
+    },
+    "images": [
+      {
+        "src": "/media/laser-experience-brasil/laser5.webp",
+        "thumb": "/media/laser-experience-brasil/laser5-sm.webp",
+        "width": 1110,
+        "height": 1480,
+        "alt": "Grupo reunido diante da programação do Laser Experience Brasil.",
+        "source": "Marketing/Eventos/Laser Experience Brasil/4.jpeg"
+      },
+      {
+        "src": "/media/laser-experience-brasil/laser0.webp",
+        "thumb": "/media/laser-experience-brasil/laser0-sm.webp",
+        "width": 576,
+        "height": 1024,
+        "alt": "Detalhe de uma máquina durante uma demonstração.",
+        "source": "Marketing/Eventos/Laser Experience Brasil/9.mp4"
+      }
+    ],
+    "videos": [
+      {
+        "src": "/media/laser-experience-brasil/laser0.mp4",
+        "poster": "/media/laser-experience-brasil/laser0.webp",
+        "width": 576,
+        "height": 1024,
+        "title": "Equipamentos em demonstração",
+        "source": "Marketing/Eventos/Laser Experience Brasil/9.mp4"
+      }
+    ],
+    "collection": "eventos"
+  },
+  "encontro-sebrae": {
+    "title": "Encontro com o Sebrae",
+    "category": "Audiovisual",
+    "description": "Separei dois registros verticais do encontro com o Sebrae. Um mostra os participantes acompanhando a máquina a laser e o outro reúne o grupo no salão.",
+    "credit": "Registros da pasta Sebrae no acervo de eventos de Larissa Tirabassi.",
+    "cover": {
+      "src": "/media/encontro-sebrae/sebrae4.webp",
+      "thumb": "/media/encontro-sebrae/sebrae4-sm.webp",
+      "width": 576,
+      "height": 1024,
+      "alt": "Participantes observam a área de trabalho de uma máquina a laser.",
+      "source": "Marketing/Eventos/SEBRAE/WhatsApp Video 2026-12-08 at 08.23.37.mp4"
+    },
+    "images": [
+      {
+        "src": "/media/encontro-sebrae/sebrae4.webp",
+        "thumb": "/media/encontro-sebrae/sebrae4-sm.webp",
+        "width": 576,
+        "height": 1024,
+        "alt": "Participantes observam a área de trabalho de uma máquina a laser.",
+        "source": "Marketing/Eventos/SEBRAE/WhatsApp Video 2026-12-08 at 08.23.37.mp4"
+      },
+      {
+        "src": "/media/encontro-sebrae/sebrae10.webp",
+        "thumb": "/media/encontro-sebrae/sebrae10-sm.webp",
+        "width": 576,
+        "height": 1024,
+        "alt": "Participantes reunidos para o registro coletivo no salão.",
+        "source": "Marketing/Eventos/SEBRAE/WhatsApp Video 2026-12-08 at 08.23.02.mp4"
+      }
+    ],
+    "videos": [
+      {
+        "src": "/media/encontro-sebrae/sebrae4.mp4",
+        "poster": "/media/encontro-sebrae/sebrae4.webp",
+        "width": 576,
+        "height": 1024,
+        "title": "Demonstração de gravação",
+        "source": "Marketing/Eventos/SEBRAE/WhatsApp Video 2026-12-08 at 08.23.37.mp4"
+      },
+      {
+        "src": "/media/encontro-sebrae/sebrae10.mp4",
+        "poster": "/media/encontro-sebrae/sebrae10.webp",
+        "width": 576,
+        "height": 1024,
+        "title": "Registro do grupo",
+        "source": "Marketing/Eventos/SEBRAE/WhatsApp Video 2026-12-08 at 08.23.02.mp4"
+      }
+    ],
+    "collection": "eventos"
+  },
+  "black-fiber": {
+    "title": "Black Friday em carrossel",
+    "category": "Design",
+    "description": "Reuni as quatro lâminas da campanha de Black Friday da linha Fiber. A sequência apresenta o equipamento, aproxima os detalhes da máquina e termina na oferta da campanha.",
+    "credit": "Carrossel Fiber · campanha de Black Friday da Ativa Laser, acervo de design de Larissa Tirabassi.",
+    "cover": {
+      "src": "/media/black-fiber/black3.webp",
+      "thumb": "/media/black-fiber/black3-sm.webp",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Abertura do carrossel com a máquina à esquerda e tipografia vermelha em fundo preto.",
+      "source": "Design/Anúncios/Black/Carrossel- Fiber/1.png"
+    },
+    "images": [
+      {
+        "src": "/media/black-fiber/black3.webp",
+        "thumb": "/media/black-fiber/black3-sm.webp",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Abertura do carrossel com a máquina à esquerda e tipografia vermelha em fundo preto.",
+        "source": "Design/Anúncios/Black/Carrossel- Fiber/1.png"
+      },
+      {
+        "src": "/media/black-fiber/black2.webp",
+        "thumb": "/media/black-fiber/black2-sm.webp",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Lâmina Fiber com imagem da máquina e texto em coluna.",
+        "source": "Design/Anúncios/Black/Carrossel- Fiber/2.png"
+      },
+      {
+        "src": "/media/black-fiber/black1.webp",
+        "thumb": "/media/black-fiber/black1-sm.webp",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Lâmina com a chamada Oferta de peso e detalhe do equipamento.",
+        "source": "Design/Anúncios/Black/Carrossel- Fiber/3.png"
+      },
+      {
+        "src": "/media/black-fiber/black0.webp",
+        "thumb": "/media/black-fiber/black0-sm.webp",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Encerramento do carrossel com o valor histórico da campanha de Black Friday.",
+        "source": "Design/Anúncios/Black/Carrossel- Fiber/4.png"
       }
     ],
     "videos": []

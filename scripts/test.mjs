@@ -19,19 +19,34 @@ try {
  page.on('response',r=>{if(r.status()>=400&&r.url().startsWith(base))report.errors.push(r.status()+' '+r.url())});
  const stories=JSON.parse(await readFile('src/content/stories.json','utf8'));
  const media=JSON.parse(await readFile('src/content/media.json','utf8'));
- const paths=['/','/projetos/','/sobre/','/contato/',...['jornalismo','audiovisual','fotografia','design','marketing'].map(x=>'/projetos/categoria/'+x+'/'),...stories.map(x=>'/projetos/'+x.slug+'/'),...Object.keys(media).map(x=>'/projetos/'+x+'/')];
+ const paths=['/','/projetos/','/sobre/','/contato/','/projetos/eventos/',...['jornalismo','audiovisual','fotografia','design','marketing'].map(x=>'/projetos/categoria/'+x+'/'),...stories.map(x=>'/projetos/'+x.slug+'/'),...Object.keys(media).map(x=>'/projetos/'+x+'/')];
  const go=async path=>{const res=await page.goto(base+path,{waitUntil:'networkidle'});assert.equal(res.status(),200,path);await page.evaluate(()=>document.fonts.ready);assert.equal(await page.locator('h1').count(),1,path+' h1');};
  const shot=async name=>{await page.locator('img').evaluateAll(async imgs=>{for(const i of imgs)i.loading='eager';await Promise.all(imgs.map(i=>i.decode().catch(()=>{})))});await page.screenshot({path:new URL(name+'.png',dir).pathname.replace(/^\/(?=[A-Z]:)/i,''),fullPage:true,animations:'disabled'});};
  for(const path of paths){await go(path); const broken=await page.locator('img').evaluateAll(imgs=>imgs.filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src));assert.deepEqual(broken,[],path);report.routes.push(path);}
  for(const width of [1920,1440,1024,768,390,360]){await page.setViewportSize({width,height:900});await go('/');const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);assert.equal(overflow,false,'overflow '+width);report.viewports.push(width);if(width===1440||width===390){await page.screenshot({path:new URL('hero-'+width+'.png',dir).pathname.replace(/^\/(?=[A-Z]:)/i,''),animations:'disabled'});await shot('home-'+width)}}
  await page.getByRole('button',{name:'Menu'}).click();assert.equal(await page.locator('#main-nav').isVisible(),true);await shot('menu-mobile');await page.keyboard.press('Escape');assert.equal(await page.locator('#main-nav').isVisible(),false);report.interactions.push('mobile menu + Escape');
  await page.setViewportSize({width:1440,height:900});await go('/');await page.getByRole('button',{name:'Próxima capa'}).click();assert.match(await page.locator('.slide-count').innerText(),/02/);report.interactions.push('cover carousel');
- await go('/projetos/');await shot('archive');await page.locator('.filter-nav').getByRole('link',{name:'Fotografia'}).click();await page.waitForURL('**/categoria/fotografia/');assert.equal(await page.locator('.card').count(),4);report.interactions.push('category filter');
+ await go('/projetos/');await shot('archive');await page.locator('.filter-nav').getByRole('link',{name:'Fotografia'}).click();await page.waitForURL('**/categoria/fotografia/');assert.equal(await page.locator('.card').count(),[...stories,...Object.values(media)].filter(p=>p.category==='Fotografia').length);report.interactions.push('category filter');
  await go('/projetos/basquete/');await shot('project');await page.locator('.gallery-item').first().click();assert.equal(await page.locator('.all-photos dialog').isVisible(),true);await page.keyboard.press('ArrowRight');assert.match(await page.locator('.all-photos .light-head').innerText(),/2\s*\//);await shot('lightbox');await page.keyboard.press('Escape');assert.equal(await page.locator('.all-photos dialog').isVisible(),false);report.interactions.push('lightbox keyboard');
  await go('/projetos/revista-cosmos/');await page.getByRole('button',{name:'Próxima página'}).click();assert.match(await page.locator('.reader-nav').innerText(),/2.3 de 8/);await shot('editorial');const pdf=await fetch(base+'/editorial/cosmos.pdf');assert.equal(pdf.status,200);report.interactions.push('reader + PDF');
  await go('/projetos/cagado-da-serra/');await shot('audiovisual');const video=page.locator('video').first();await video.evaluate(v=>{v.muted=true;return v.play()});await page.waitForFunction(()=>document.querySelector('video').currentTime>0);await video.evaluate(v=>v.pause());report.interactions.push('video playback');
  await go('/contato/');await shot('contact');assert.equal(await page.locator('a[href^="mailto:"]').count()>0,true);assert.equal(await page.locator('a[href^="https://wa.me/"]').count()>0,true);report.interactions.push('contact links');
- const mediaPaths=new Set();for(const p of [...stories,...Object.values(media)]){for(const i of [p.cover,...(p.images||[]),...(p.pages||[])]){if(i?.src)mediaPaths.add(i.src);if(i?.thumb)mediaPaths.add(i.thumb)}for(const v of p.videos||[]){mediaPaths.add(v.src);mediaPaths.add(v.poster)}for(const d of p.documents||[]){if(d.url.startsWith('/'))mediaPaths.add(d.url)}}
+ await page.setViewportSize({width:390,height:844});
+ await go('/projetos/eventos/');
+ assert.equal(await page.locator('.card').count(),Object.values(media).filter(p=>p.collection==='eventos').length);
+ const expo=page.locator('.card').filter({hasText:'Vídeo para painel de LED na Expo Print'});
+ const frame=await expo.locator('.card-img').boundingBox();
+ assert.ok(Math.abs(frame.width/frame.height-16/9)<0.01);
+ await expo.getByRole('link').click();
+ await page.waitForURL('**/paineis-de-led/#videos');
+ report.interactions.push('event collection + landscape card on mobile');
+ await go('/projetos/ativa-laser-day/');
+ const series=page.locator('section.media-section').filter({has:page.getByRole('heading',{name:'Divulgação das palestras'})});
+ await series.locator('.gallery-item').first().click();
+ assert.equal(await series.locator('dialog').isVisible(),true);
+ await page.keyboard.press('Escape');
+ report.interactions.push('event artwork gallery');
+ const mediaPaths=new Set();for(const p of [...stories,...Object.values(media)]){for(const i of [p.cover,...(p.images||[]),...(p.pages||[]),...(p.series||[]).flatMap(s=>s.images)]){if(i?.src)mediaPaths.add(i.src);if(i?.thumb)mediaPaths.add(i.thumb)}for(const v of p.videos||[]){mediaPaths.add(v.src);mediaPaths.add(v.poster)}for(const d of p.documents||[]){if(d.url.startsWith('/'))mediaPaths.add(d.url)}}
  for(const src of mediaPaths){assert.equal((await fetch(base+src,{method:'HEAD'})).status,200,src)}report.mediaAssets=mediaPaths.size;
  assert.deepEqual(report.errors,[]);
  console.log(JSON.stringify(report,null,2));

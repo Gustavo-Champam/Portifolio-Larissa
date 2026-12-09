@@ -122,6 +122,25 @@ def main():
         catalog[slug] = dict(**meta, cover=images[0], images=images, videos=videos)
     content = PROJECT / "src" / "content" / "media.json"
     content.parent.mkdir(parents=True, exist_ok=True)
+    if content.exists():
+        # Keep the live editorial selection, including work added from Drive.
+        # Refresh asset dimensions and posters only for files this run prepared.
+        existing = json.loads(content.read_text(encoding="utf-8"))
+        for slug, generated in catalog.items():
+            if slug not in existing:
+                existing[slug] = generated
+                continue
+            project = existing[slug]
+            for field in ("images", "videos"):
+                refreshed = {item["src"]: item for item in generated[field]}
+                project[field] = [
+                    {**item, **refreshed.pop(item["src"], {})}
+                    for item in project.get(field, [])
+                ] + list(refreshed.values())
+            cover = next((item for item in project["images"] if item["src"] == project["cover"]["src"]), None)
+            if cover:
+                project["cover"] = {**project["cover"], **cover}
+        catalog = existing
     tmp = content.with_suffix(".tmp")
     tmp.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(content)

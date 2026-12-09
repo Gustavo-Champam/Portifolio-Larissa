@@ -1,3 +1,6 @@
 # Catálogo de conteúdo
 Fontes estruturadas: src/content/stories.json (publicações) e src/content/media.json (acervo). O catálogo TypeScript agrega as duas fontes e as fotos de capa. Os registros documentam descrição, créditos, participação, fontes, imagens, vídeos e links quando disponíveis. O portfólio anterior, PDF de apresentação e acervo recente foram aproveitados no trabalho anterior; os originais ficam em ../../work.
 Categorias: Jornalismo, Audiovisual, Fotografia, Design e Marketing. Não afirmar autoria integral em trabalhos coletivos; verificar permissões para uso externo de materiais profissionais. Singular tem link externo; Cosmos e livreto têm visualizador; o PDF pesado do livreto permanece externo. Não há currículo confirmado para disponibilizar.
+## Novos materiais de eventos e campanhas
+
+O acervo passou de 20 para 24 projetos. Foram incorporados Ativa Laser Day, Laser Experience Brasil, Encontro com o Sebrae e Black Friday em carrossel. As páginas de Ativa Laser e de endomarketing receberam peças adicionais. A seleção temática de eventos também recupera a Expo Print. O campo collection indica inclusão nesse caderno, e series organiza conjuntos de imagens dentro de um projeto. As fontes dos arquivos e os critérios de seleção estão em [Acervo de eventos](docs/acervo-eventos.md).

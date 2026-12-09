@@ -9,8 +9,15 @@ export default function Motion(){
   const root=document.documentElement;
   const cleanup:Array<()=>void>=[];
   const stage=document.querySelector<HTMLElement>('.video-hero');
-  if(stage){root.classList.add('first-edition')}
-  const nodes=[...document.querySelectorAll<HTMLElement>('.reveal,.chapter-piece,.area-paper,.mosaic-tile,.social-print,.archive-grid .card,.project-figure,.project-intro,.project-notes,.media-section h2,.author-portrait,.author-profile .bio,.profile-page .bio,.contact-page,.end-grid,.footer-signature')];
+  if(stage){
+    try{
+      if(!sessionStorage.getItem('lt-capa-vista')){
+        root.classList.add('first-edition');
+        sessionStorage.setItem('lt-capa-vista','1');
+      }
+    }catch{/* Storage can be unavailable in a private browser session. */}
+  }
+  const nodes=[...document.querySelectorAll<HTMLElement>('.reveal,.curated-card,.lead-photo,.chapter-piece,.area-paper,.mosaic-tile,.social-print,.archive-grid .card,.project-figure,.project-intro,.project-notes,.media-section h2,.author-portrait,.author-profile .bio,.profile-page .bio,.contact-page,.end-grid,.footer-signature')];
   const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('motion-entered');observer.unobserve(e.target)}},{threshold:.12,rootMargin:'0px 0px -12px 0px'});
   nodes.forEach(el=>{el.classList.add('motion-ready');const siblings=el.parentElement?Array.from(el.parentElement.children):[];el.style.setProperty('--sequence',String(Math.min(siblings.indexOf(el)%4,3)));observer.observe(el)});
   const manifest=document.querySelector<HTMLElement>('.editorial-manifest p');
@@ -25,7 +32,7 @@ export default function Motion(){
   function schedule(){if(!frame)frame=requestAnimationFrame(render)}
   window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});schedule();
   if(matchMedia('(hover:hover) and (pointer:fine)').matches){
-   for(const el of document.querySelectorAll<HTMLElement>('.area-paper,.social-print,.chapter-books .chapter-piece,.archive-grid .card-img,.project-art,.author-portrait')){
+   for(const el of document.querySelectorAll<HTMLElement>('.area-paper,.social-print,.chapter-books .chapter-piece,.archive-grid .card-img,.curated-art,.project-art,.author-portrait')){
     function move(e:PointerEvent){const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.setProperty('--tilt-x',(-y*9)+'deg');el.style.setProperty('--tilt-y',(x*9)+'deg');el.style.setProperty('--shine-x',((x+.5)*100)+'%');el.style.setProperty('--shine-y',((y+.5)*100)+'%');el.classList.add('pointer-live')}
     function leave(){el.style.setProperty('--tilt-x','0deg');el.style.setProperty('--tilt-y','0deg');el.classList.remove('pointer-live')}
     el.addEventListener('pointermove',move);el.addEventListener('pointerleave',leave);cleanup.push(()=>{el.removeEventListener('pointermove',move);el.removeEventListener('pointerleave',leave);leave()})

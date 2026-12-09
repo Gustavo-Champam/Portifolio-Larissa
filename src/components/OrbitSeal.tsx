@@ -1,2 +1,2 @@
-import Image from 'next/image';
-export default function OrbitSeal(){return <a href="#selecionados" className="orbit-seal" aria-label="Explorar portfólio"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="seal-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#seal-circle" textLength="286">EXPLORE O ACERVO · LARISSA TIRABASSI · </textPath></text></svg><Image src="/brand/simbolo.webp" width={52} height={52} alt=""/></a>}
+
+export default function OrbitSeal(){return <a href="#selecionados" className="orbit-seal" aria-label="Explore o acervo · Larissa Tirabassi"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="seal-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#seal-circle" textLength="286">EXPLORE O ACERVO · LARISSA TIRABASSI · </textPath></text></svg></a>}
