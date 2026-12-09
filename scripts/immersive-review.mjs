@@ -24,11 +24,11 @@ try{
   const webgl=await lab.locator('.camera-webgl').getAttribute('data-active');assert.equal(webgl,'true','WebGL should render using software adapter');await page.waitForTimeout(1200);await lab.screenshot({path:dir+'/camera-back-'+width+'.jpg',quality:90});await lab.getByRole('button',{name:'Lente',exact:true}).click();await page.waitForTimeout(800);await lab.screenshot({path:dir+'/camera-front-'+width+'.jpg',quality:90});
   if(width>700){const b=await lab.locator('.camera-webgl').boundingBox();await page.mouse.move(b.x+b.width*.5,b.y+b.height*.5);await page.mouse.down();await page.mouse.move(b.x+b.width*.65,b.y+b.height*.55,{steps:12});await page.mouse.up();await page.waitForTimeout(500)}
   await lab.getByRole('button',{name:'Disparar',exact:false}).click();assert.match(await lab.locator('.camera-counter').innerText(),/02/);await lab.getByRole('button',{name:'Ampliar foto',exact:false}).click();assert(await lab.locator('dialog').isVisible());await page.keyboard.press('Escape');assert(!(await lab.locator('dialog').isVisible()));
-  await go('/sobre/');assert.equal(await page.locator('.timeline-list li').count(),5);assert.equal(await page.locator('.skill-card').count(),6);assert.equal((await page.request.get(base+'/curriculo-larissa-tirabassi.pdf')).status(),200);
+  await go('/sobre/');assert.equal(await page.locator('.timeline-list li').count(),5);assert.equal(await page.locator('.skill-card').count(),6);assert.equal(await page.locator('a[href$=".pdf"][download]').count(),0);
   await go('/projetos/assecex/');assert.equal(await page.locator('.case-grid>div').count(),3);
   await go('/projetos/');const card=page.locator('.card a[data-project-transition="figurinos-do-teatro-das-moncoes"]');await card.scrollIntoViewIfNeeded();await card.locator('img').evaluate(i=>i.decode());await card.click();await page.waitForURL('**/figurinos-do-teatro-das-moncoes/');await page.waitForTimeout(1900);assert.equal(await page.locator('.shared-flight').count(),0);
   await page.emulateMedia({reducedMotion:'reduce'});await go('/projetos/anime-arts/');await page.locator('.photo-experience').getByRole('button',{name:'Próxima fotografia',exact:true}).click();assert.equal(await page.locator('.themed-cut').count(),0);
-  assert.deepEqual(errors,[]);report.push({width,themes:6,gallery:4,camera:'WebGL',pdf:true,case:true,transition:true,reducedMotion:true,errors});await page.close();
+  assert.deepEqual(errors,[]);report.push({width,themes:6,gallery:4,camera:'WebGL',case:true,transition:true,reducedMotion:true,errors});await page.close();
  }
 }finally{await browser?.close();server.kill();await writeFile(dir+'/report.json',JSON.stringify(report,null,2))}
 console.log(JSON.stringify(report));
