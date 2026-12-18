@@ -27,3 +27,17 @@ A revisão preserva as alterações locais anteriores, incluindo o acervo de 24 
 
 ## Edição imersiva — experiências temáticas
 Seis direções de movimento: quadra e trajetória de arremesso (basquete), órbitas (Cosmos), cortinas (Teatro das Monções), quadros de mangá (Anime Arts), visor e obturador (eventos) e feixe revelador (Ativa Laser). As fotografias e artes são as originais. CameraLab é um modelo procedural 3D em Three.js/WebGL, carregado sob demanda, com rotação por ponteiro, visor texturizado, disparo, zoom, áudio sintético opcional e modo leve sem WebGL. SharedMotion utiliza Web Animations para a transição do cartão ao projeto quando o destino está visível, com fallback de dissolução para destinos fora do quadro; GSAP/ScrollTrigger para parallax da reportagem de abertura. Mantidas as animações CSS e o scroll nativo; não foram adicionados Lenis, Motion ou React Three Fiber. A página Sobre apresenta percurso e competências; o PDF resumido foi produzido com os fatos do acervo, sem datas de emprego ou métricas inventadas. Quatro estudos de caso de marketing usam as descrições existentes. Testes: scripts/immersive-review.mjs e scripts/camera-final.mjs; capturas em docs/validation/immersive. Preservadas alterações não commitadas anteriores; nenhum push ou deploy nesta etapa.
+
+## Capa de portfólio e ensaio da quadra · dezembro de 2026
+
+O nome da autora abre a edição ao lado de uma obra do acervo. A moldura de papel marfim reúne fotografia, título, link do projeto e navegação por três capas. As folhas em rosa e framboesa prolongam a cor da assinatura. Em telas estreitas, a obra fica abaixo da apresentação. O visitante controla cada troca.
+
+Na sequência de basquete, uma trajetória desenhada liga a bola ao aro. A rede reage à passagem da bola e a foto seguinte se revela. A troca se adapta à direção da navegação e à preferência por movimento reduzido. A abertura da reportagem usa um deslocamento discreto ligado à rolagem nos navegadores com suporte. [Referência técnica do MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-timeline/view)
+## Entradas dos projetos
+
+Cada projeto tem uma abertura sobre sua própria capa. Em Figurinos do Teatro das Monções, um molde ilustrativo se abre para revelar o retrato de Rosemeire dos Reis. Na Singular, duas passagens de cor se alinham sobre a arte original. A Cosmos usa o cinturão de Órion e o livreto de Porto Feliz mostra uma folha interna. As aberturas começam quando a obra entra no campo de visão e podem ser revistas por botão. A preferência por movimento reduzido apresenta a capa estática.
+
+O mapeamento por projeto está em src/content/entrances.ts. A imagem e o título no arquivo abrem a apresentação. Os links de leitura, galeria e vídeo vão direto ao conteúdo.
+## Leitura de Cosmos e Porto Feliz
+
+No computador e no celular, o leitor mostra uma página por vez. A dobra acompanha a altura do mouse ou do toque, com o mesmo verso translúcido e o mesmo tempo de virada. A sombra acompanha a dobra e desaparece quando a folha assenta. O gesto horizontal permite avançar, recuar ou devolver a folha. As setas, a ampliação e a rolagem vertical continuam disponíveis.

@@ -17,12 +17,494 @@
     "images": [],
     "links": [
       {
-        "label": "Ler a revista completa",
+        "label": "Ler a edição original no FlipHTML5",
         "url": "https://online.fliphtml5.com/bhzwd/prlh/#p=1"
       }
     ],
     "documents": [],
-    "pages": [],
+    "pages": [
+      {
+        "src": "/editorial/singular.webp",
+        "width": 1138,
+        "height": 1480,
+        "alt": "Capa da revista Singular com ilustração sobre o “Protocolo Super-Bebê”, a reportagem de capa.",
+        "caption": "Capa da revista Singular com ilustração sobre o “Protocolo Super-Bebê”, a reportagem de capa."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/48a0baf04d81930c38757542d096ddcf.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 2 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/6f7ab0452513b2f6f4de29da86c2dc73.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 3 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/bfc0639953c31e7cc500917ccb58bcc3.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 4 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/0ebdfa67c25123d4b7c3ddd821485352.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 5 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/523ad85016004fd75ece853ba6fce34d.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 6 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/ad1ff94118647e286fcdc59fac5d8695.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 7 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/1f2730ef8de49484a5c8526d7a89237a.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 8 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/981bf32060c2767dc6be33b9f8c95d00.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 9 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/91e549ba48365274ddcac08fd6f9fda0.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 10 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/3b896c212f98ed42db78a8ce3e2cda81.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 11 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/d41c36a0b0869539ec8af1e3a5d0c70b.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 12 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/bb8a010bde232e83d268e24d73d24a47.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 13 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/59f9b7d0236908708c0f69220dd95823.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 14 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/ddea3e7b61562bcb18344a1de1ce71e9.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 15 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/2fa80b20dba8aa3b35bd38e9bc16a0aa.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 16 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/6247db92dfd6d309ed3b1ee99c416e74.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 17 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/a46e1e512697671bf9bd6709cb872ef8.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 18 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/6e0ba8543f0266961145364c15a24c1d.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 19 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/cd636fd80c40c7e4054d763d42caf760.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 20 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/b6dba994d5cf0a462d78c1339cffd583.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 21 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/ccd7a0e75d6c210f1b7a7b98811a661d.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 22 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/af5ad260b076f070c28531204648c51e.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 23 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/6b0f45c064f1e333f80edf0eb1be3050.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 24 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/3c3f4cecca3ccfd2b1690097f1c3d5a8.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 25 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/4c169bb1e485b400b8df4541635f776a.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 26 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/e111b2f328e3b0bfedafe846fc0f7ff9.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 27 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/9f7f01844c27f6d393cf833231bd0778.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 28 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/6c7888b9953160786ee7810bc8da7641.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 29 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/badbf3d030b49da799c012207e288ff0.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 30 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/114015bbdf13e60828d6a42633f5d9af.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 31 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/e2959dd14ec0ff98fed914baff2d931a.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 32 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/2fc258e04135e8d7fa49a41c306c1d9f.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 33 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/f3a71479f8fb4818303558b7827a5ebb.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 34 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/d03b0a9fcc2eb3ad9b2d3da333885c98.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 35 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/95b65b450dcdcbe311ee0cb34b94b1ab.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 36 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/66d7910ffac5203da72a1d45d713a361.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 37 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/947923feccb784306755ecd45aaa0496.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 38 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/4286ace6863693d477cffe6134ab95cf.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 39 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/e8069c613bee586adf3b50b48ccdc275.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 40 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/62319c94cd4bf4ea13721b4121da8f21.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 41 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/78c26ba013309b7363001bf970ca6d33.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 42 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/ba22ee719c128fc581455e4fcc56d514.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 43 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/f37370c58a5ac6f18f6b6cb050da9109.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 44 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/8661313fb428fa38078565f5e7c72a41.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 45 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/3be98eb3e8ae08c333f5e7ec04f66585.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 46 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/bbcca274409b0165db413c3a6c8a3a35.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 47 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/7f556d596d9d6f73c327631f76d40f01.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 48 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/805e70f09d020bf49ce02404d90f9bf5.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 49 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/7f6cec335018403d3eaca9eabee24d17.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 50 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/46102776f71d0f6f4163afa631fbad2d.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 51 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/fc4a0fcfff74f04a2d814c3063157411.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 52 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/a4d6a9f000099aa709dbe923cca64654.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 53 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/20da07a367bf5a05eff6112a5f30e7fd.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 54 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/aade3c80804b7ea1d4f21c8c2c147eeb.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 55 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/c5825e9e8a00484dec3be3af4bd40407.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 56 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/41697e6619bb66437e61e13d6fbae09a.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 57 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/515a58ce348c7d2ce00a50c977430066.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 58 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/b1b7084a6412c36b4fc1c4d91bc4766b.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 59 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/1fe4e5e32c504b1604fea3cba053a385.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 60 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/e3ba85b8e388589e7918f2c153f42fac.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 61 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/f768c7675ed9cd506dc765cdddb8f64e.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 62 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/9d48408e65baabe7ed16f903c8f43bac.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 63 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/cb6f11411259ab2bc1033be9a5c08f7f.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 64 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/2fbd9a1c49436e645b2645f9db47cf54.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 65 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/f62d4a77c718ab824e1e6fb81a649a50.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 66 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/d3f47e144346b4a5650f2793d80b2f16.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 67 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/7719d36a83d4bb8ae57e2174dec38dd6.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 68 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/bc1ff110586f1134317b9064fb68781f.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 69 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/262a35da209f5dc08cdd981d5b13d31a.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 70 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/39fd93311bc98bd9025956f4b5d4c929.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 71 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/91ef2ba40969d17ca6e227c2ce2dd611.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 72 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/fecba8b6ad08b35469a4071144b106a9.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 73 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/91ccbda9d62f5a7fe7a57e44299dc62a.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 74 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/b03f9e1665b4ebe4977b93fe16974c18.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 75 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/a69cf56192031749092d5c353e2f345d.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 76 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/380e6f1dde2ac37392bcb21e7e956ad3.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 77 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/eaf05a18afd25c59b4adaed0da671518.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 78 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/4585873f22dae94d926eb5a19c734008.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 79 de 80."
+      },
+      {
+        "src": "https://online.fliphtml5.com/bhzwd/prlh/files/large/77fcc5f4d181cc2696286feaa2cd9fb2.webp?1764250032",
+        "width": 1691,
+        "height": 2200,
+        "alt": "Revista Singular, página 80 de 80."
+      }
+    ],
     "featured": true,
     "year": "2025"
   },

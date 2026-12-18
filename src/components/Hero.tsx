@@ -1,26 +1,74 @@
 'use client';
-import {useEffect,useRef,useState} from 'react';
+import {useRef, useState} from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import type {Picture} from '../content/catalog';
 import Photo from './Photo';
-import OrbitSeal from './OrbitSeal';
-type Slide={title:string;category:string;url:string;photo:Picture};
-export default function Hero({slides,back}:{slides:Slide[];back:Picture}){
- const [index,setIndex]=useState(0), stage=useRef<HTMLElement>(null);
- useEffect(()=>{const el=stage.current;if(!el||!matchMedia('(prefers-reduced-motion: no-preference)').matches)return;let frame=0;const update=()=>{if(frame)return;frame=requestAnimationFrame(()=>{const r=el.getBoundingClientRect();el.style.setProperty('--travel',String(Math.max(0,Math.min(1,-r.top/r.height))));frame=0})};addEventListener('scroll',update,{passive:true});update();return()=>{removeEventListener('scroll',update);cancelAnimationFrame(frame)}},[]);
- const current=slides[index];const change=(n:number)=>setIndex(i=>(i+n+slides.length)%slides.length);
- return <section className="video-hero" ref={stage} onPointerMove={e=>{if(e.pointerType!=='mouse')return;const b=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--mx',((e.clientX-b.left)/b.width-.5)*28+'px');e.currentTarget.style.setProperty('--my',((e.clientY-b.top)/b.height-.5)*20+'px')}} onPointerLeave={e=>{e.currentTarget.style.setProperty('--mx','0px');e.currentTarget.style.setProperty('--my','0px')}}>
- <div className="video-hero-meta"><span>EDIÇÃO 01 — PORTFÓLIO</span><span>SOROCABA · BRASIL</span></div>
- <div className="constellation" aria-label="Trabalhos em destaque">
- <Link prefetch={false} className="float-piece float-a" href="/projetos/revista-singular/"><div className="float-inner"><Photo photo={{...back,src:back.src}} eager/><span>01 / DESIGN EDITORIAL</span></div></Link>
- <Link prefetch={false} className="float-piece float-b" href="/projetos/cinema-na-estacao-paula-souza/"><div className="float-inner"><Image src="/capa/jornal.webp" width={1150} height={1480} alt="Página de jornal sobre cinema na Estação Paula Souza" priority/><span>02 / JORNALISMO</span></div></Link>
- <Link prefetch={false} className="float-piece float-c" href={current.url} key={current.url}><div className="float-inner"><Photo photo={current.photo} small eager/><span>{current.category} / {current.title}</span></div></Link>
- <Link prefetch={false} className="float-piece float-d" href="/projetos/ativa-laser/"><div className="float-inner"><Image src="/media/ativa-laser/01.webp" width={945} height={1680} alt="Campanha gráfica para Ativa Laser" priority/><span>04 / MARKETING</span></div></Link>
- <Link prefetch={false} className="float-piece float-e" href="/projetos/revista-cosmos/"><div className="float-inner"><Image src="/editorial/cosmos-01.webp" width={1024} height={1449} alt="Capa da revista Cosmos" priority/><span>05 / PUBLICAÇÃO</span></div></Link>
- <Link prefetch={false} className="float-piece float-f" href="/projetos/cagado-da-serra/"><div className="float-inner"><Photo photo={slides[2].photo} small eager/><span>06 / AUDIOVISUAL</span></div></Link>
- <div className="hero-center opening"><div className="hero-author">LARISSA TIRABASSI</div><h1>O mundo através<br/>do <em>meu olhar.</em></h1><p>Sou Larissa Tirabassi. Faço reportagens, fotografo eventos e diagramo revistas.</p><Link prefetch={false} href="#selecionados" className="hero-explore">Explorar trabalhos <span aria-hidden="true">↓</span></Link></div>
- </div>
- <OrbitSeal/><div className="video-hero-foot"><span>JORNALISMO · AUDIOVISUAL · FOTOGRAFIA · DESIGN · MARKETING</span><div className="slide-control"><span aria-live="polite" className="slide-count">{String(index+1).padStart(2,'0')} / {String(slides.length).padStart(2,'0')}</span><button aria-label="Capa anterior" onClick={()=>change(-1)}>‹</button><button aria-label="Próxima capa" onClick={()=>change(1)}>›</button></div></div>
- </section>
+
+type Slide = {title: string; category: string; url: string; photo: Picture; action: string};
+const folio = (n: number) => String(n + 1).padStart(2, '0');
+
+export default function Hero({slides}: {slides: Slide[]}) {
+  const [index, setIndex] = useState(0);
+  const [underlay, setUnderlay] = useState<Picture | null>(null);
+  const [direction, setDirection] = useState('next');
+  const requested = useRef(0);
+  const revision = useRef(0);
+  const current = slides[index];
+
+  async function turn(step: number) {
+    const next = (requested.current + step + slides.length) % slides.length;
+    requested.current = next;
+    const request = ++revision.current;
+    const animate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (animate) {
+      const image = new window.Image();
+      image.src = slides[next].photo.src;
+      try { await image.decode(); } catch { /* The caption and project link remain available. */ }
+    }
+    if (request !== revision.current) return;
+    setUnderlay(animate && next !== index ? current.photo : null);
+    setDirection(step > 0 ? 'next' : 'prev');
+    setIndex(next);
+  }
+
+  return <section className="cover-edition video-hero" aria-labelledby="cover-title">
+    <div className="cover-spread">
+      <div className="cover-author">
+        <p className="cover-imprint">Portfólio editorial</p>
+        <h1 id="cover-title"><span>Larissa</span> <em>Tirabassi</em></h1>
+        <p className="cover-intro">Conto histórias em reportagens, fotografias e páginas de revista.</p>
+        <a className="cover-explore" href="#selecionados">Explorar trabalhos <span aria-hidden="true">↓</span></a>
+      </div>
+      <div className="cover-exhibit" role="group" aria-label="Capas do portfólio"
+        onKeyDown={e => {
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            void turn(e.key === 'ArrowRight' ? 1 : -1);
+          }
+        }}>
+        <div className="cover-print" data-direction={direction}>
+          <Link href={current.url} className="cover-plate" aria-label={current.action + ' · ' + current.title}>
+            {underlay && <span aria-hidden="true" className="cover-exposure cover-underlay" data-portrait={underlay.height > underlay.width}>
+              <Photo photo={{...underlay, alt: ''}} eager/>
+            </span>}
+            <span className="cover-exposure" key={current.url} onAnimationEnd={() => setUnderlay(null)} data-portrait={current.photo.height > current.photo.width}>
+              <Photo photo={current.photo} eager/>
+            </span>
+          </Link>
+          <div className="cover-caption">
+            <div aria-live="polite" aria-atomic="true">
+              <span className="cover-medium">{current.category}</span>
+              <Link className="cover-work" href={current.url}>{current.title} <span aria-hidden="true">↗</span></Link>
+            </div>
+            <div className="cover-paging">
+              <button aria-label="Capa anterior" onClick={() => void turn(-1)}>←</button>
+              <span className="slide-count">{folio(index)} / {folio(slides.length - 1)}</span>
+              <button aria-label="Próxima capa" onClick={() => void turn(1)}>→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div className="cover-colophon"><span>Jornalismo · Fotografia · Audiovisual · Design · Marketing</span><span>Sorocaba, SP</span></div>
+  </section>;
 }

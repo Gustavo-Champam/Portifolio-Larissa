@@ -611,42 +611,42 @@
   "paineis-de-led": {
     "title": "Vídeo para painel de LED na Expo Print",
     "category": "Audiovisual",
-    "description": "Eu acompanhei a Expo Print com captação, edição e publicação em tempo real. Também produzi vídeos institucionais para os painéis de LED da feira. Aqui mostro um deles em exibição.",
-    "credit": "Produção audiovisual para a Ativa Laser.",
+    "description": "Produzi e editei todos os vídeos exibidos no telão da Ativa Laser na Expo Print. Na feira, também captei, editei e publiquei imagens em tempo real.",
+    "credit": "Produção e edição de todos os vídeos do telão da Ativa Laser na Expo Print por Larissa Tirabassi.",
     "cover": {
-      "src": "/media/paineis-de-led/01.webp",
-      "thumb": "/media/paineis-de-led/01-sm.webp",
+      "src": "/media/paineis-de-led/telao.webp",
+      "thumb": "/media/paineis-de-led/telao-sm.webp",
       "width": 1280,
       "height": 720,
-      "alt": "Painel de LED exibe uma imagem de gravação a laser.",
-      "source": "https://drive.google.com/file/d/1-q4KRfK3YA6cDyBuEIKRXU8MSwu5rddZ/view",
+      "alt": "Faíscas se espalham enquanto o laser corta um círculo em uma chapa de metal.",
+      "source": "Vídeo original do telão fornecido por Larissa Tirabassi.",
       "thumbWidth": 720,
       "thumbHeight": 405
     },
     "images": [
       {
-        "src": "/media/paineis-de-led/01.webp",
-        "thumb": "/media/paineis-de-led/01-sm.webp",
+        "src": "/media/paineis-de-led/telao.webp",
+        "thumb": "/media/paineis-de-led/telao-sm.webp",
         "width": 1280,
         "height": 720,
-        "alt": "Painel de LED exibe uma imagem de gravação a laser.",
-        "source": "https://drive.google.com/file/d/1-q4KRfK3YA6cDyBuEIKRXU8MSwu5rddZ/view",
+        "alt": "Faíscas se espalham enquanto o laser corta um círculo em uma chapa de metal.",
+        "source": "Vídeo original do telão fornecido por Larissa Tirabassi.",
         "thumbWidth": 720,
         "thumbHeight": 405
       }
     ],
     "videos": [
       {
-        "src": "/media/paineis-de-led/01.mp4",
-        "poster": "/media/paineis-de-led/01.webp",
+        "src": "/media/paineis-de-led/telao.mp4",
+        "poster": "/media/paineis-de-led/telao.webp",
         "width": 1280,
         "height": 720,
-        "title": "Registro do painel",
-        "source": "https://drive.google.com/file/d/1-q4KRfK3YA6cDyBuEIKRXU8MSwu5rddZ/view"
+        "title": "Ativa Laser no telão da Expo Print",
+        "source": "Vídeo original do telão fornecido por Larissa Tirabassi."
       }
     ],
     "collection": "eventos",
-    "summary": "Eu acompanhei a Expo Print e produzi vídeos para os painéis de LED da feira."
+    "summary": "Produzi e editei todos os vídeos do telão da Ativa Laser na Expo Print."
   },
   "catalogo-ativa-laser": {
     "title": "Catálogo Ativa Laser",

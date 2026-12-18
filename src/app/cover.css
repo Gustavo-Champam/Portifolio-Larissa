@@ -1,0 +1,125 @@
+.cover-edition {
+  --cover-paper: #fff4e6;
+  --cover-pink: #ffb6cf;
+  padding: clamp(100px, 14svh, 160px) 6% 24px;
+  justify-content: center;
+  background: radial-gradient(ellipse at 12% 95%, #6d2244, transparent 56%),
+              linear-gradient(112deg, #321523 14%, #4b1d33 60%, #29151f);
+  color: var(--cover-paper);
+}
+.cover-edition::before {
+  inset: -20% 38% -50% -45%;
+  background: repeating-radial-gradient(ellipse at 22% 85%, transparent 0 35px, #ffc1d715 36px, transparent 37px 66px);
+  transform: rotate(-19deg);
+  opacity: 1;
+}
+.cover-spread {
+  position: relative;
+  width: min(100%, 1550px);
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 84px);
+  margin: auto;
+  padding-block: clamp(36px, 6vh, 84px);
+}
+.cover-author {position: relative; z-index: 1}
+.cover-imprint, .cover-medium, .cover-colophon, .cover-paging .slide-count {
+  font: 600 11px/1.4 var(--mono);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.cover-imprint {display:flex; align-items:center; gap:14px; color:var(--cover-pink)}
+.cover-imprint::before {content:""; width:40px; height:1px; background:currentColor}
+.cover-author h1 {
+  margin: clamp(16px, 2.2vw, 34px) 0 28px;
+  color: var(--cover-paper);
+  font-size: clamp(80px, 9.8vw, 176px);
+  line-height: .76;
+  letter-spacing: -.075em;
+}
+.cover-author h1 span, .cover-author h1 em {display:block}
+.cover-author h1 em {color:var(--cover-pink); margin: .045em 0 0 .13em}
+.cover-intro {max-width:31ch; color:#f6e4e8; font:400 clamp(16px,1.4vw,22px)/1.5 var(--sans)}
+.cover-explore {display:inline-flex; gap:26px; align-items:center; margin-top:22px; padding:9px 0; border-bottom:1px solid #ffb6cfaa; font-size:14px; font-weight:600}
+.cover-explore span {color:var(--cover-pink); font-size:20px}
+.cover-exhibit {position:relative; min-width:0; isolation:isolate; margin:0 1.5% 0 0}
+.cover-exhibit::before, .cover-exhibit::after {position:absolute; content:""; inset:0; z-index:-1; pointer-events:none}
+.cover-exhibit::before {background:#ac3d6b; transform:rotate(4deg) translate(1%,0)}
+.cover-exhibit::after {background:#f6a6bc; transform:rotate(-2.5deg)}
+.cover-print {position:relative; background:var(--cover-paper); color:#311825; padding:clamp(8px, .82vw, 15px); box-shadow:0 16px 35px #16051036}
+.cover-plate {position:relative; display:block; aspect-ratio:1.5; overflow:hidden; isolation:isolate; background:#2d232a}
+.cover-exposure {position:absolute; inset:0; display:grid; place-items:center; background:#2d232a}
+.cover-exposure .media-image {width:100%;height:100%;object-fit:contain;min-height:0}
+.cover-exposure[data-portrait=true] {background:radial-gradient(ellipse at center,#70505f,#30232c);padding:2%}
+.cover-caption {min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 3px 0}
+.cover-medium {color:#8e2851;font-size:9px}
+.cover-work {display:block;font:600 clamp(21px,2.1vw,36px)/1.04 var(--serif);letter-spacing:-.035em}
+.cover-work span {font:normal .56em var(--sans);color:#9c2853}
+.cover-paging {display:flex;align-items:center;gap:6px;flex:none}
+.cover-paging button {width:44px;height:44px;background:transparent;border:1px solid #d2b9bf;border-radius:50%;font-size:19px;line-height:1}
+.cover-paging button:hover,.cover-paging button:focus-visible {background:#542039;color:white}
+.cover-paging .slide-count {color:#674a58;font-size:9px;letter-spacing:.04em}
+.cover-colophon {position:relative;width:min(100%,1550px);margin:0 auto;display:flex;justify-content:space-between;gap:24px;align-items:center;border-top:1px solid #e397b260;padding-top:15px;color:#efd3dc;font-size:10px}
+@media (prefers-reduced-motion:no-preference) {
+  .cover-author h1 span, .cover-author h1 em {animation:cover-typeset .72s cubic-bezier(.16,.72,.22,1) backwards}
+  .cover-author h1 em {animation-delay:95ms}
+  .cover-exposure {animation:cover-develop .52s cubic-bezier(.2,.72,.25,1) backwards}
+  .cover-print[data-direction=prev] .cover-exposure {animation-name:cover-develop-back}
+  .cover-print .cover-exposure.cover-underlay {animation:none}
+  @keyframes cover-typeset {from {transform:translateY(.19em);opacity:0}}
+  @keyframes cover-develop {from {clip-path:inset(0 84% 0 0)}}
+  @keyframes cover-develop-back {from {clip-path:inset(0 0 0 84%)}}
+}
+@media(max-width:820px) {
+  .cover-edition {padding:90px 7% 18px}
+  .cover-spread {width:min(100%,600px);grid-template-columns:1fr;gap:32px;padding-block:22px 38px}
+  .cover-author h1 {font-size:clamp(74px,14vw,112px);margin:14px 0 16px}
+  .cover-intro {max-width:34ch}
+  .cover-explore {margin-top:8px}
+  .cover-caption {min-height:57px}
+  .cover-colophon {font-size:8px;letter-spacing:.07em}
+  .cover-colophon span:last-child {white-space:nowrap}
+}
+@media(max-width:480px) {
+  .cover-spread {gap:26px}
+  .cover-paging {gap:2px}
+  .cover-paging button {border:0;width:44px}
+  .cover-caption {align-items:center;gap:3px}
+  .cover-intro {font-size:16px}
+  .cover-work {font-size:21px}
+  .cover-work span {display:none}
+  .cover-colophon {gap:15px}
+}
+@media (prefers-reduced-motion:no-preference) and (min-width:821px) {
+  @supports (animation-timeline:view()) {
+    .lead-photo img {
+      animation:lead-drift linear both;
+      animation-timeline:view();
+    }
+    @keyframes lead-drift {from{translate:0 9px}to{translate:0 -9px}}
+  }
+}
+.shot-cut, .shot-negative {position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.shot-cut {z-index:2;animation:shot-release .88s linear both}
+.shot-negative {display:grid;place-items:center;background:#201a20;animation:shot-print .88s linear both}
+.shot-negative .media-image {object-fit:contain;height:100%;width:100%;min-height:0}
+.exhibition-photo .shot-negative {padding:10px}
+.shot-diagram.sport-trajectory {animation:shot-diagram .88s ease both;filter:drop-shadow(0 1px 2px #261722)}
+.shot-chalk {stroke:#ffe7d0;stroke-width:1.4;stroke-dasharray:1;animation:shot-draw .7s ease-out both}
+.shot-board, .shot-rim {stroke:#ffbd9b;stroke-width:3.3}
+.shot-net {stroke:#fff2df;stroke-width:1.65;transform-origin:460px 150px;animation:shot-swish .88s both}
+.shot-ball {offset-rotate:0deg;offset-anchor:0 0;animation:shot-flight .78s linear both}
+.shot-spin {animation:shot-roll .78s linear both}
+@keyframes shot-flight {from{offset-distance:0%}72%{offset-distance:88%}to{offset-distance:100%}}
+@keyframes shot-roll {to{transform:rotate(230deg)}}
+@keyframes shot-print {0%{opacity:1}28%,60%{opacity:1;filter:brightness(.69)}84%,100%{opacity:0}}
+@keyframes shot-release {0%,92%{opacity:1}100%{opacity:0}}
+@keyframes shot-diagram {0%{opacity:0}12%,84%{opacity:1}100%{opacity:0}}
+@keyframes shot-draw {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes shot-swish {0%,62%,100%{transform:none}72%{transform:skewX(12deg) scaleY(1.23)}85%{transform:skewX(-5deg) scaleY(.95)}}
+@media (prefers-reduced-motion:no-preference) {
+  [data-sport=true][data-shot=true] .exhibition-photo>.media-image,
+  [data-sport=true][data-shot=true] .enlarged-frame>.media-image {animation:none}
+}
+@media (prefers-reduced-motion:reduce) {.shot-cut{visibility:hidden;animation-duration:1ms}.shot-cut *{animation:none}}

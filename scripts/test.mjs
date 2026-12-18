@@ -28,7 +28,7 @@ try {
  await page.setViewportSize({width:1440,height:900});await go('/');await page.getByRole('button',{name:'Próxima capa'}).click();assert.match(await page.locator('.slide-count').innerText(),/02/);report.interactions.push('cover carousel');
  await go('/projetos/');await shot('archive');await page.locator('.filter-nav').getByRole('link',{name:'Fotografia'}).click();await page.waitForURL('**/categoria/fotografia/');assert.equal(await page.locator('.card').count(),[...stories,...Object.values(media)].filter(p=>p.category==='Fotografia').length);report.interactions.push('category filter');
  await go('/projetos/basquete/');await shot('project');await page.locator('.gallery-item').first().click();assert.equal(await page.locator('.all-photos dialog').isVisible(),true);await page.keyboard.press('ArrowRight');assert.match(await page.locator('.all-photos .light-head').innerText(),/2\s*\//);await shot('lightbox');await page.keyboard.press('Escape');assert.equal(await page.locator('.all-photos dialog').isVisible(),false);report.interactions.push('lightbox keyboard');
- await go('/projetos/revista-cosmos/');await page.getByRole('button',{name:'Próxima página'}).click();assert.match(await page.locator('.reader-nav').innerText(),/2.3 de 8/);await shot('editorial');const pdf=await fetch(base+'/editorial/cosmos.pdf');assert.equal(pdf.status,200);report.interactions.push('reader + PDF');
+ await go('/projetos/revista-cosmos/');await page.getByRole('button',{name:'Próxima página'}).click();assert.match(await page.locator('.reader-nav').innerText(),/Página 2 de 8/);await shot('editorial');const pdf=await fetch(base+'/editorial/cosmos.pdf');assert.equal(pdf.status,200);report.interactions.push('reader + PDF');
  await go('/projetos/cagado-da-serra/');await shot('audiovisual');const video=page.locator('video').first();await video.evaluate(v=>{v.muted=true;return v.play()});await page.waitForFunction(()=>document.querySelector('video').currentTime>0);await video.evaluate(v=>v.pause());report.interactions.push('video playback');
  await go('/contato/');await shot('contact');assert.equal(await page.locator('a[href^="mailto:"]').count()>0,true);assert.equal(await page.locator('a[href^="https://wa.me/"]').count()>0,true);report.interactions.push('contact links');
  await page.setViewportSize({width:390,height:844});
@@ -37,8 +37,18 @@ try {
  const expo=page.locator('.card').filter({hasText:'Vídeo para painel de LED na Expo Print'});
  const frame=await expo.locator('.card-img').boundingBox();
  assert.ok(Math.abs(frame.width/frame.height-16/9)<0.01);
- await expo.getByRole('link').click();
+ await expo.getByRole('link',{name:'Assistir ao vídeo',exact:true}).click();
  await page.waitForURL('**/paineis-de-led/#videos');
+ const panel=page.locator('#videos video');
+ await panel.evaluate(async player=>{
+   player.muted=true;
+   await player.play();
+   player.pause();
+ });
+ const duration=await panel.evaluate(player=>player.duration);
+ assert.ok(Math.abs(duration-406.18)<.2,'Conferir a edição completa do telão da Expo Print');
+ assert.match(await page.locator('.project-intro .dek').innerText(),/Produzi e editei todos os vídeos/);
+ report.interactions.push('Expo Print full-length video and production credit');
  report.interactions.push('event collection + landscape card on mobile');
  await go('/projetos/ativa-laser-day/');
  const series=page.locator('section.media-section').filter({has:page.getByRole('heading',{name:'Divulgação das palestras'})});
@@ -47,7 +57,7 @@ try {
  await page.keyboard.press('Escape');
  report.interactions.push('event artwork gallery');
  const mediaPaths=new Set();for(const p of [...stories,...Object.values(media)]){for(const i of [p.cover,...(p.images||[]),...(p.pages||[]),...(p.series||[]).flatMap(s=>s.images)]){if(i?.src)mediaPaths.add(i.src);if(i?.thumb)mediaPaths.add(i.thumb)}for(const v of p.videos||[]){mediaPaths.add(v.src);mediaPaths.add(v.poster)}for(const d of p.documents||[]){if(d.url.startsWith('/'))mediaPaths.add(d.url)}}
- for(const src of mediaPaths){assert.equal((await fetch(base+src,{method:'HEAD'})).status,200,src)}report.mediaAssets=mediaPaths.size;
+ for(const src of mediaPaths){assert.equal((await fetch(new URL(src,base),{method:'HEAD'})).status,200,src)}report.mediaAssets=mediaPaths.size;
  assert.deepEqual(report.errors,[]);
  console.log(JSON.stringify(report,null,2));
 } catch(e){report.errors.push(String(e));console.error(e);process.exitCode=1}

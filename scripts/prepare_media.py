@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
 EXTRA_URLS = {
     "catalogo.pdf": "https://drive.google.com/file/d/1CBxJQLbzlDNjBtFW7Vl7MTfvczazdtyV/view",
-    "expo-led.mov": "https://drive.google.com/file/d/1-q4KRfK3YA6cDyBuEIKRXU8MSwu5rddZ/view",
+    "telao-expo-print.mov": "Vídeo original do telão fornecido por Larissa Tirabassi.",
 }
 
 
@@ -55,10 +55,12 @@ def prepare_still(image, dest, stem, alt, source):
 def prepare_clip(path, dest, number, title, alt, seconds, source):
     ffmpeg = os.environ.get("FFMPEG_BINARY") or imageio_ffmpeg.get_ffmpeg_exe()
     stem = f"{number:02d}"
+    if dest.name == "paineis-de-led":
+        stem = "telao"
     movie = dest / (stem + ".mp4")
     # The panel source is BT.2020 HLG. Convert to SDR before encoding.
     filters = []
-    if path.name == "expo-led.mov":
+    if dest.name == "paineis-de-led":
         filters.append("zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,"
                        "tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv")
     filters.append("scale=w='min(iw,1280)':h='min(ih,960)':force_original_aspect_ratio=decrease:force_divisible_by=2")
@@ -87,7 +89,7 @@ def prepare_clip(path, dest, number, title, alt, seconds, source):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("recent", type=Path, help="Diretório Portfólio extraído e normalizado")
-    parser.add_argument("extra", type=Path, help="Pasta local com catalogo.pdf e expo-led.mov do Drive")
+    parser.add_argument("extra", type=Path, help="Pasta local com catalogo.pdf e telao-expo-print.mov")
     args = parser.parse_args()
     manifest = json.loads((HERE / "media-selection.json").read_text(encoding="utf-8"))
     paths = [p for p in args.recent.rglob("*") if p.is_file()]

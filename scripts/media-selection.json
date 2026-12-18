@@ -93,11 +93,20 @@
     ]
   },
   "paineis-de-led": {
-    "title": "Expo Print em LED",
+    "title": "Vídeo para painel de LED na Expo Print",
     "category": "Audiovisual",
-    "description": "Na Expo Print, Larissa acompanhou a feira com captação, edição e publicação em tempo real. Este registro mostra uma das aplicações do audiovisual institucional em um painel de LED.",
-    "credit": "Larissa Tirabassi relata a produção dos vídeos institucionais exibidos nos painéis da feira.",
-    "clips": [["extra:expo-led.mov", "Registro do painel", "Painel de LED exibe uma imagem de gravação a laser.", 2]]
+    "description": "Produzi e editei todos os vídeos exibidos no telão da Ativa Laser na Expo Print. Na feira, também captei, editei e publiquei imagens em tempo real.",
+    "credit": "Produção e edição de todos os vídeos do telão da Ativa Laser na Expo Print por Larissa Tirabassi.",
+    "summary": "Produzi e editei todos os vídeos do telão da Ativa Laser na Expo Print.",
+    "collection": "eventos",
+    "clips": [
+      [
+        "extra:telao-expo-print.mov",
+        "Ativa Laser no telão da Expo Print",
+        "Faíscas se espalham enquanto o laser corta um círculo em uma chapa de metal.",
+        390
+      ]
+    ]
   },
   "catalogo-ativa-laser": {
     "title": "Catálogo Ativa Laser",

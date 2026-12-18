@@ -136,3 +136,122 @@
  .lead-copy.motion-entered h2,.curated-heading.motion-entered h2{animation:kinetic-heading .72s cubic-bezier(.2,.7,.2,1) both;transform-origin:bottom left}
 }
 @media(max-width:700px){.theme-bottom .theme-actions{gap:4px}.theme-bottom .theme-actions a{font-size:10px;padding:7px}}
+.film-experience.led-installation {
+  padding:0;
+  background:#151417;
+  color:#fff3ed;
+  border:1px solid #332c31;
+}
+.led-exhibit .film-header {
+  align-items:center;
+  padding:6px clamp(12px,2.5vw,32px);
+  border-color:#ffffff21;
+}
+.led-exhibit button {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-height:44px;
+  padding:0 4px;
+  font-size:13px;
+  background:none;
+  border:0;
+}
+.led-switch {width:32px;height:18px;border-radius:12px;background:#65616a;padding:3px}
+.led-switch::before {content:"";display:block;background:white;width:12px;height:12px;border-radius:50%}
+[data-led=true] .led-switch {background:#f2b0c6}
+[data-led=true] .led-switch::before {background:#441731;translate:14px 0}
+.led-exhibit .led-stage {
+  position:relative;
+  isolation:isolate;
+  margin:0;
+  overflow:hidden;
+  padding:clamp(18px,4vw,65px) 5% clamp(24px,5vw,82px);
+  background:
+    linear-gradient(180deg,#0009,transparent 40%,#0005),
+    repeating-linear-gradient(90deg,#222126 0 2px,#141318 2px 5px);
+}
+.led-stage::before {
+  content:"";
+  position:absolute;
+  inset:91% 0 0;
+  background:linear-gradient(#0b0b0e,#232229);
+  border-top:1px solid #ffffff15;
+}
+.led-cabinet {
+  position:relative;
+  width:min(100%,120svh);
+  aspect-ratio:16/9;
+  background:#110e11;
+  box-shadow:0 0 0 2px #09090b,0 0 0 3px #47454a,0 0 0 6px #070709,0 15px 22px #000c;
+}
+.led-cabinet video {position:relative;width:100%;height:100%;max-height:none}
+.led-cabinet video::-webkit-media-controls-fullscreen-button {display:none}
+.led-exhibit .film-header .micro {margin-right:auto}
+.led-exhibit .expand-screen {padding-inline:10px;color:#fff2f5;border-left:1px solid #ffffff30}
+.led-exhibit[data-expanded=true] {
+  position:fixed;
+  inset:0;
+  z-index:10000;
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  height:100%;
+  height:100dvh;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  border:0;
+  background:#100f12;
+  color:#fff2f5;
+  box-sizing:border-box;
+}
+.led-exhibit[data-expanded=true] .led-stage {
+  flex:1;
+  min-height:0;
+  padding:0;
+  container-type:size;
+  animation:none;
+}
+.led-exhibit[data-expanded=true] .led-cabinet {
+  width:min(95%,calc((100dvh - 92px) * 16 / 9));
+  width:min(95cqw,167cqh);
+}
+@media(max-width:550px) {
+  .led-exhibit .film-header .micro {display:none}
+  .led-exhibit .expand-screen {padding-right:0}
+  .led-exhibit .film-header {gap:4px}
+  .led-exhibit .film-header button {font-size:12px;gap:6px}
+}
+@media(max-height:500px) {
+  .led-exhibit[data-expanded=true] .film-header {padding-block:0}
+}
+.led-light {
+  position:absolute;
+  inset:-5% -4%;
+  width:108%;
+  height:115%;
+  opacity:0;
+  filter:blur(clamp(12px,2.8vw,48px)) saturate(1.55) brightness(.78);
+  pointer-events:none;
+}
+.led-matrix {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(circle,#07061400 0 38%,#08071145 65%) 0 0 / 3px 3px,
+    linear-gradient(90deg,#0b0a122b 1px,transparent 1px) 0 0 / 12.5% 100%,
+    linear-gradient(#0b0a122b 1px,transparent 1px) 0 0 / 100% 25%;
+  mask-image:linear-gradient(#000 0%,#000 calc(100% - 60px),transparent 99%);
+}
+.led-installation .film-caption {padding:16px clamp(12px,2.5vw,32px) 22px}
+[data-led=false] .led-light,[data-led=false] .led-matrix,[data-led=false] .led-stage::before {display:none}
+[data-led=false] .led-stage {background:#09090b}
+[data-led=false] .led-cabinet {box-shadow:none}
+@media(max-width:700px){
+  .led-exhibit .led-stage {padding-inline:3%}
+  .led-matrix {background-size:2px 2px,12.5% 100%,100% 25%}
+  .led-cabinet {box-shadow:0 0 0 2px #09090b,0 0 0 3px #47454a,0 0 0 4px #070709}
+}
