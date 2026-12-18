@@ -2,6 +2,7 @@
 import {useState,useRef,type TouchEvent} from 'react';
 import type {Picture} from '../content/catalog';
 import Photo from './Photo';
+import ZoomFrame from './ZoomFrame';
 import Viewer from './Viewer';
 import BasketballCut from './BasketballCut';
 export default function PhotoExperience({items,basketball=false,theme}:{items:Picture[];basketball?:boolean;theme?:string}){
@@ -29,7 +30,7 @@ export default function PhotoExperience({items,basketball=false,theme}:{items:Pi
    setIndex(i);
  }
  const step=(d:number)=>select((requested.current+d+n)%n,d>0?'next':'prev');
- function startSwipe(e:TouchEvent){touch.current={x:e.touches[0].clientX,y:e.touches[0].clientY}}
+ function startSwipe(e:TouchEvent){if(e.touches.length>1){touch.current=null;return}touch.current={x:e.touches[0].clientX,y:e.touches[0].clientY}}
  function endSwipe(e:TouchEvent){
    if(!touch.current)return;
    const dx=e.changedTouches[0].clientX-touch.current.x,dy=e.changedTouches[0].clientY-touch.current.y;
@@ -42,10 +43,10 @@ export default function PhotoExperience({items,basketball=false,theme}:{items:Pi
  return <div data-shot={!!pass} data-direction={pass?.direction} id={basketball?"sequencia-basquete":undefined} data-sport={basketball} className={"photo-experience "+(theme?"gallery-theme-"+theme:"")} tabIndex={0} aria-label="Exposição fotográfica" onKeyDown={e=>{const target=e.target as HTMLElement;if(!thematic&&target.closest(".all-photos")&&!target.closest(".exhibition-lightbox"))return;if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}}}>
  <div className="exhibition-head">{basketball&&<span className="half-court" aria-hidden="true"/>}<span className="micro">{basketball?"BASQUETE / SEQUÊNCIA FOTOGRÁFICA":"EXPOSIÇÃO / ACERVO"}</span><span className={basketball?"micro sport-score":"micro"} aria-live="polite"><b key={index}>{String(index+1).padStart(2,'0')}</b> / {String(n).padStart(2,'0')}</span></div>
  <div className="exhibition-stage" onTouchStart={startSwipe} onTouchEnd={endSwipe}>
- <button className="exhibition-arrow prev" aria-label="Fotografia anterior" onClick={()=>step(-1)}>‹</button><button className="exhibition-photo" onClick={()=>open()} aria-label="Ampliar fotografia selecionada"><Photo key={current.src} photo={current} eager/>{!expanded&&effect}<span className="exhibition-enlarge" aria-hidden="true">＋</span></button><button className="exhibition-arrow next" aria-label="Próxima fotografia" onClick={()=>step(1)}>›</button></div>
+ <button className="exhibition-arrow prev" aria-label="Fotografia anterior" onClick={()=>step(-1)}>‹</button><button className="exhibition-photo" data-cursor="Ampliar" onClick={()=>open()} aria-label="Ampliar fotografia selecionada"><Photo key={current.src} photo={current} eager/>{!expanded&&effect}<span className="exhibition-enlarge" aria-hidden="true">＋</span></button><button className="exhibition-arrow next" aria-label="Próxima fotografia" onClick={()=>step(1)}>›</button></div>
  <div className="exhibition-caption"><span>{current.caption||current.alt}</span><span className="micro">FOTO {String(index+1).padStart(2,'0')}</span></div>
- <div className="exhibition-strip" aria-label="Selecionar fotografia">{items.map((im,i)=><button key={im.src} className="exhibition-thumb" aria-label={'Selecionar foto '+(i+1)} aria-pressed={index===i} onClick={()=>select(i)}><Photo photo={im}/><span>{i+1}</span></button>)}</div>
+ <div className="exhibition-strip" aria-label="Selecionar fotografia">{items.map((im,i)=><button key={im.src} className="exhibition-thumb" aria-label={'Selecionar foto '+(i+1)} aria-pressed={index===i} onClick={()=>select(i)}><Photo photo={im} small/><span>{i+1}</span></button>)}</div>
 
- <div className="all-photos"><span className="micro">FOLHA DE CONTATO / TODAS AS IMAGENS</span>{thematic?<div className="gallery">{items.map((im,i)=><button className="gallery-item" key={im.src} onClick={()=>open(i)} aria-label={"Ampliar foto "+(i+1)+". "+im.alt}><Photo photo={im} small/><span aria-hidden="true">＋</span></button>)}</div>:<Viewer items={items}/>} <dialog ref={dialog} className="lightbox exhibition-lightbox" aria-label="Fotografia ampliada" onClose={()=>{revision.current++;requested.current=index;setPass(null);setExpanded(false)}} onClick={e=>{if(e.target===dialog.current)dialog.current?.close()}}><div className="light-head"><span>Fotografia {index+1} / {n}</span><button onClick={()=>dialog.current?.close()}>Fechar ×</button></div>{expanded&&<div className="light-stage" onTouchStart={startSwipe} onTouchEnd={endSwipe}><button aria-label="Anterior" onClick={()=>step(-1)}>‹</button><span className="enlarged-frame"><Photo key={current.src} photo={current} eager/>{effect}</span><button aria-label="Próxima" onClick={()=>step(1)}>›</button></div>}<p>{current.caption||current.alt}</p></dialog></div>
+ <div className="all-photos"><span className="micro">FOLHA DE CONTATO / TODAS AS IMAGENS</span>{thematic?<div className="gallery">{items.map((im,i)=><button className="gallery-item" key={im.src} onClick={()=>open(i)} aria-label={"Ampliar foto "+(i+1)+". "+im.alt}><Photo photo={im} small/><span aria-hidden="true">＋</span></button>)}</div>:<Viewer items={items}/>} <dialog ref={dialog} className="lightbox exhibition-lightbox" aria-label="Fotografia ampliada" onClose={()=>{revision.current++;requested.current=index;setPass(null);setExpanded(false)}} onClick={e=>{if(e.target===dialog.current)dialog.current?.close()}}><div className="light-head"><span>Fotografia {index+1} / {n}</span><button onClick={()=>dialog.current?.close()}>Fechar ×</button></div>{expanded&&<div className="light-stage"><button aria-label="Anterior" onClick={()=>step(-1)}>‹</button><ZoomFrame key={current.src} step={step}><span className="enlarged-frame"><Photo key={current.src} photo={current} eager/>{effect}</span></ZoomFrame><button aria-label="Próxima" onClick={()=>step(1)}>›</button></div>}<p>{current.caption||current.alt}</p></dialog></div>
  </div>
 }

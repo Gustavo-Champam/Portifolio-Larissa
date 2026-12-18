@@ -7,5 +7,5 @@ const cases:Record<string,{goal:string;work:string;delivery:string}>={
 };
 export default function CaseNotes({project}:{project:Project}){
  const c=cases[project.slug];if(!c)return null;
- return <section className="case-notes"><span className="micro">ESTUDO DE CASO / COMUNICAÇÃO</span><h2>Do objetivo à <em>entrega.</em></h2><div className="case-grid"><div><h3>01 / OBJETIVO</h3><p>{c.goal}</p></div><div><h3>02 / MINHA ATUAÇÃO</h3><p>{c.work}</p></div><div><h3>03 / MATERIAIS</h3><p>{c.delivery}</p></div></div></section>
+ return <section className="case-notes"><span className="micro">POR TRÁS DO TRABALHO / COMUNICAÇÃO</span><h2>Do objetivo à <em>entrega.</em></h2><div className="case-grid"><div><h3>01 / OBJETIVO</h3><p>{c.goal}</p></div><div><h3>02 / MINHA ATUAÇÃO</h3><p>{c.work}</p></div><div><h3>03 / MATERIAIS</h3><p>{c.delivery}</p></div></div></section>
 }

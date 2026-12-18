@@ -2,6 +2,8 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
 import type {CSSProperties,PointerEvent as ReactPointerEvent} from 'react';
 import type {Picture} from '../content/catalog';
+import ZoomFrame from './ZoomFrame';
+import BookIndex from './BookIndex';
 import Photo from './Photo';
 import useFullscreen from './useFullscreen';
 import PaperTurn,{type Direction,type Turn} from './PaperTurn';
@@ -17,6 +19,34 @@ export default function BookReader({items}:{items:Picture[]}){
  const gesture=useRef<Gesture|null>(null);
  const ignoreClick=useRef(0);
  const count=items.length;
+ const key='lt:leitura:'+items[0]?.src;
+ const ready=useRef('');
+ useEffect(()=>{
+  const id=requestAnimationFrame(()=>{
+   let page=0;
+   try{page=Number(localStorage.getItem(key))}catch{/* Private browsing */}
+   ready.current=key;
+   setCursor(Number.isInteger(page)&&page>=0&&page<count?page:0);
+  });
+  return ()=>cancelAnimationFrame(id);
+ },[key,count]);
+ useEffect(()=>{
+  if(ready.current===key)try{localStorage.setItem(key,String(cursor))}catch{/* Optional bookmark */}
+ },[key,cursor]);
+ useEffect(()=>{
+  const panel=exhibit.current;
+  if(!panel||!expanded||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  let timer:number;
+  const wake=()=>{
+    panel.removeAttribute('data-idle');
+    clearTimeout(timer);
+    timer=window.setTimeout(()=>{if(!panel.querySelector('dialog[open]'))panel.dataset.idle='true'},3600);
+  };
+  const events=['pointermove','pointerdown','keydown','focusin','close'];
+  wake();
+  events.forEach(event=>panel.addEventListener(event,wake,true));
+  return ()=>{clearTimeout(timer);panel.removeAttribute('data-idle');events.forEach(event=>panel.removeEventListener(event,wake,true))};
+ },[expanded,exhibit]);
  const at=Math.min(cursor,count-1);
  const target=(dir:Direction)=>at+dir;
  const valid=(to:number)=>to>=0&&to<count&&to!==at;
@@ -33,7 +63,15 @@ export default function BookReader({items}:{items:Picture[]}){
   motion.addEventListener('change',cancel);
   return ()=>{motion.removeEventListener('change',cancel)};
  },[]);
- useEffect(()=>{if(!count)return;for(const i of [at-2,at-1,at+1,at+2,at+3]){if(items[i]){const img=new window.Image();img.src=items[i].src}}},[at,count,items]);
+ useEffect(()=>{if(!count||!exhibit.current)return;
+  const observer=new IntersectionObserver(([entry])=>{
+   if(!entry.isIntersecting)return;
+   observer.disconnect();
+   for(const i of [at-1,at+1])if(items[i]){const img=new window.Image();img.src=items[i].src}
+  },{rootMargin:'360px'});
+  observer.observe(exhibit.current);
+  return ()=>observer.disconnect();
+ },[at,count,items,exhibit]);
  function open(i:number){if(turn)return;setZoom(i);dialog.current?.showModal()}
  function zoomNext(dir:number){setZoom(i=>Math.min(count-1,Math.max(0,i+dir)))}
  function down(e:ReactPointerEvent<HTMLDivElement>){
@@ -77,8 +115,8 @@ export default function BookReader({items}:{items:Picture[]}){
  if(!count)return null;
  const before=target(-1),after=target(1);
  const pageLabel='Página '+(at+1)+' de '+count;
- return <div ref={exhibit} data-expanded={expanded} className="reader physical-reader" tabIndex={0} aria-label="Leitor de publicação" onKeyDown={e=>{if(dialog.current?.open)return;if(e.key==='ArrowRight'){e.preventDefault();flip(1)}if(e.key==='ArrowLeft'){e.preventDefault();flip(-1)}}}>
- <div className="book-toolbar"><span className="micro">LEITURA INTERATIVA</span><span className="book-hint">Arraste para folhear</span>{control}</div>
+ return <div ref={exhibit} data-expanded={expanded} className="reader physical-reader" tabIndex={0} aria-label="Leitor de publicação" onKeyDown={e=>{if(e.currentTarget.querySelector("dialog[open]"))return;if(e.key==='ArrowRight'){e.preventDefault();flip(1)}if(e.key==='ArrowLeft'){e.preventDefault();flip(-1)}}}>
+ <div className="book-toolbar"><span className="micro">LEITURA INTERATIVA</span><BookIndex items={items} at={at} jump={setCursor} busy={!!turn}/><span className="book-hint">Arraste para folhear</span>{control}</div>
  <div className="book-desk">
  <div className={'physical-book book-single'+(turn?' is-turning':'')+(at===0?' is-cover':'')+(turn?.mode==='drag'?' is-dragging':'')} style={{'--page-ratio':items[0].width/items[0].height} as CSSProperties} onClickCapture={e=>{if(e.detail>0&&Date.now()<ignoreClick.current){e.preventDefault();e.stopPropagation()}}} onPointerDown={down} onPointerMove={move} onPointerUp={e=>finish(e)} onPointerCancel={e=>finish(e,true)} onLostPointerCapture={e=>{if(e.target===e.currentTarget)finish(e,true)}} onPointerLeave={e=>{if(gesture.current?.id===e.pointerId&&!gesture.current.started)gesture.current=null}} onDragStart={e=>e.preventDefault()}>
  <button type="button" className="book-page page-right" aria-label={'Ampliar página '+((turn?.to??at)+1)} onClick={()=>open(at)}><Photo photo={items[turn?.to??at]} eager/><span className="book-zoom" aria-hidden="true">＋</span></button>
@@ -88,7 +126,7 @@ export default function BookReader({items}:{items:Picture[]}){
  </div></div>
  <div className="reader-nav physical-nav"><button type="button" aria-label="Página anterior" disabled={before<0} aria-disabled={!!turn||before<0} onClick={()=>flip(-1)}>‹</button><div className="book-progress"><span aria-live="polite">{pageLabel}</span><div className="book-progress-track"><i style={{width:((at+1)/count*100)+'%'}}/></div></div><button type="button" aria-label="Próxima página" disabled={after>=count} aria-disabled={!!turn||after>=count} onClick={()=>flip(1)}>›</button></div>
  <p className="book-help">Selecione a página para ampliar.</p>
- <dialog ref={dialog} className="lightbox" aria-label="Leitura ampliada" onKeyDown={e=>{if(e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();zoomNext(1)}if(e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();zoomNext(-1)}}} onClick={e=>{if(e.target===dialog.current)dialog.current?.close()}}>
- <div className="light-head"><span aria-live="polite">Página {zoom+1} / {count}</span><button onClick={()=>dialog.current?.close()}>Fechar ×</button></div><div className="light-stage"><button aria-label="Anterior" disabled={zoom===0} onClick={()=>zoomNext(-1)}>‹</button><Photo photo={items[zoom]} eager/><button aria-label="Próxima" disabled={zoom===count-1} onClick={()=>zoomNext(1)}>›</button></div><p>{items[zoom].caption||items[zoom].alt}</p></dialog>
+ <dialog ref={dialog} onClose={()=>setCursor(zoom)} className="lightbox" aria-label="Leitura ampliada" onKeyDown={e=>{if(e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();zoomNext(1)}if(e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();zoomNext(-1)}}} onClick={e=>{if(e.target===dialog.current)dialog.current?.close()}}>
+ <div className="light-head"><span aria-live="polite">Página {zoom+1} / {count}</span><button onClick={()=>dialog.current?.close()}>Fechar ×</button></div><div className="light-stage"><button aria-label="Anterior" disabled={zoom===0} onClick={()=>zoomNext(-1)}>‹</button><ZoomFrame key={zoom} step={zoomNext}><Photo photo={items[zoom]}/></ZoomFrame><button aria-label="Próxima" disabled={zoom===count-1} onClick={()=>zoomNext(1)}>›</button></div><p>{items[zoom].caption||items[zoom].alt}</p></dialog>
  </div>
 }

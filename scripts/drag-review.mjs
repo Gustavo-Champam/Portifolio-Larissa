@@ -7,9 +7,9 @@ try{for(const slug of ['revista-singular','revista-cosmos','o-que-porto-feliz-me
  const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:3000/projetos/'+slug+'/',{waitUntil:'networkidle'});const book=page.locator('.physical-book');await book.scrollIntoViewIfNeeded();const box=await book.boundingBox();const x=box.x+box.width*.87,y=box.y+box.height*.64;
  await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x-box.width*.13,y,{steps:10});assert(await book.locator('.leaf-drag').count()===1);const a=await book.locator('.leaf-drag').evaluate(e=>e.querySelector('clipPath polygon').getAttribute('points'));await page.mouse.move(x-box.width*.22,y,{steps:8});const b=await book.locator('.leaf-drag').evaluate(e=>e.querySelector('clipPath polygon').getAttribute('points'));assert.notEqual(a,b);await page.mouse.move(x-box.width*.08,y,{steps:8});await page.mouse.up();await page.waitForSelector('.turning-leaf',{state:'detached'});assert.match(await page.locator('.book-progress').innerText(),/Página 1 de/);
- await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x-box.width*.4,y,{steps:20});await book.screenshot({path:dir+'/'+slug+'-drag.jpg',quality:90,animations:'allow'});await page.mouse.up();await page.waitForSelector('.turning-leaf',{state:'detached'});assert.match(await page.locator('.book-progress').innerText(),/Página 2 de/);assert.equal(await page.locator('.physical-reader dialog').isVisible(),false);
+ await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x-box.width*.4,y,{steps:20});await book.screenshot({path:dir+'/'+slug+'-drag.jpg',quality:90,animations:'allow'});await page.mouse.up();await page.waitForSelector('.turning-leaf',{state:'detached'});assert.match(await page.locator('.book-progress').innerText(),/Página 2 de/);assert.equal(await page.locator('.physical-reader dialog.lightbox').isVisible(),false);
  const lx=box.x+box.width*.13;await page.mouse.move(lx,y);await page.mouse.down();await page.mouse.move(lx+box.width*.4,y,{steps:20});await page.mouse.up();await page.waitForSelector('.turning-leaf',{state:'detached'});assert.match(await page.locator('.book-progress').innerText(),/Página 1 de/);
- await book.getByRole('button',{name:'Ampliar página 1',exact:true}).click();assert(await page.locator('.physical-reader dialog').isVisible());await page.keyboard.press('Escape');assert.deepEqual(errors,[]);results.push({slug,desktop:'follow, cancel, advance, reverse, zoom'});await page.close();
+ await book.getByRole('button',{name:'Ampliar página 1',exact:true}).click();assert(await page.locator('.physical-reader dialog.lightbox').isVisible());await page.keyboard.press('Escape');assert.deepEqual(errors,[]);results.push({slug,desktop:'follow, cancel, advance, reverse, zoom'});await page.close();
  const mobile=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'no-preference'});
  try{
   await mobile.goto('http://127.0.0.1:3000/projetos/'+slug+'/#folhear',{waitUntil:'networkidle'});
@@ -24,7 +24,7 @@ try{for(const slug of ['revista-singular','revista-cosmos','o-que-porto-feliz-me
   async function checkPage(n){
    await mobile.waitForSelector('.turning-leaf',{state:'detached'});
    assert.match(await reader.locator('.book-progress').innerText(),new RegExp('Página '+n+' de'));
-   assert.equal(await reader.locator('dialog').isVisible(),false);
+   assert.equal(await reader.locator('dialog.lightbox').isVisible(),false);
   }
   async function crease(){
    const points=await book.locator('clipPath polygon').first().getAttribute('points');

@@ -27,4 +27,12 @@ Edite src/content/stories.json e media.json mantendo slugs, créditos e caminhos
 ## Leitura interativa
 Os livros e revistas locais permitem folhear em 3D arrastando as páginas com o mouse ou toque, voltar ao estado inicial ao soltar antes do limite, usar setas e ampliar a página. Testes adicionais: node scripts/book-review.mjs e node scripts/drag-review.mjs, com o servidor local iniciado.
 
-A paleta está em src/app/palette.css. As origens das novas peças e fotografias estão em [Acervo de eventos](docs/acervo-eventos.md). As capturas desta edição estão em [Validação visual](docs/validation/paleta-eventos/).
+O leitor guarda a última página de cada edição no navegador. Na Singular, as páginas internas dependem do FlipHTML5. Os números dos atalhos no sumário seguem a ordem das folhas no leitor, incluindo a capa.
+
+## Capa, mídia e compartilhamento
+
+A identidade visual usa as variáveis de src/app/raspberry.css. As interações desta edição estão em src/app/atelier.css. As comparações de processo em Process.tsx usam material do acervo e preservam a atribuição dos trabalhos coletivos.
+
+As prévias em public/previews são trechos curtos, sem áudio, carregados por interação ou visibilidade. O telão oferece uma versão de 960 × 540 até 800 px de largura e uma de 1280 × 720 em telas maiores.
+
+Após trocar capas ou títulos, execute `node scripts/cards.mjs` para atualizar os cartões de 1200 × 630 em public/share. Configure SITE_URL antes da compilação para que links de compartilhamento, sitemap e imagens apontem para o domínio público correto.

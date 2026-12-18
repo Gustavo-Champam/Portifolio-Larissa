@@ -56,7 +56,30 @@ try {
  assert.equal(await series.locator('dialog').isVisible(),true);
  await page.keyboard.press('Escape');
  report.interactions.push('event artwork gallery');
- const mediaPaths=new Set();for(const p of [...stories,...Object.values(media)]){for(const i of [p.cover,...(p.images||[]),...(p.pages||[]),...(p.series||[]).flatMap(s=>s.images)]){if(i?.src)mediaPaths.add(i.src);if(i?.thumb)mediaPaths.add(i.thumb)}for(const v of p.videos||[]){mediaPaths.add(v.src);mediaPaths.add(v.poster)}for(const d of p.documents||[]){if(d.url.startsWith('/'))mediaPaths.add(d.url)}}
+ assert.match(await page.locator('meta[property="og:image"]').getAttribute('content'),/share\/ativa-laser-day.jpg/);
+ await go('/projetos/assecex/');
+ await page.getByRole('button',{name:'Próxima publicação'}).click();
+ assert.match(await page.locator('.social-desk article p').innerText(),/Mercosul/);
+ await go('/projetos/revista-cosmos/');
+ await page.locator('.expand-screen').click();
+ await page.locator('.index-button').click();
+ await page.getByRole('button',{name:'Ir para página 5'}).click();
+ await page.locator('.book-page').click();
+ await page.getByRole('button',{name:'Aumentar zoom'}).click();
+ assert.equal(await page.getByRole('button',{name:'Restaurar zoom'}).innerText(),'150%');
+ await page.locator('dialog[open] .light-head button').click();
+ await page.locator('.expand-screen').click();
+ await go('/projetos/revista-cosmos/');
+ assert.match(await page.locator('.book-progress').innerText(),/Página 5 de 8/);
+ await page.locator('.pair-choices button').last().click();
+ assert.equal(await page.locator('.compare input').inputValue(),'0');
+ report.interactions.push('post carousel + fullscreen reader + index + zoom + bookmark + comparison');
+ const mediaPaths=new Set(['/share/inicio.jpg','/media/paineis-de-led/telao-mobile.mp4']);
+ for(const slug of [...stories.map(p=>p.slug),...Object.keys(media)]){
+  mediaPaths.add('/share/'+slug+'.jpg');
+  if(media[slug]?.videos?.length)mediaPaths.add('/previews/'+slug+'.mp4');
+ }
+ for(const p of [...stories,...Object.values(media)]){for(const i of [p.cover,...(p.images||[]),...(p.pages||[]),...(p.series||[]).flatMap(s=>s.images)]){if(i?.src)mediaPaths.add(i.src);if(i?.thumb)mediaPaths.add(i.thumb)}for(const v of p.videos||[]){mediaPaths.add(v.src);mediaPaths.add(v.poster)}for(const d of p.documents||[]){if(d.url.startsWith('/'))mediaPaths.add(d.url)}}
  for(const src of mediaPaths){assert.equal((await fetch(new URL(src,base),{method:'HEAD'})).status,200,src)}report.mediaAssets=mediaPaths.size;
  assert.deepEqual(report.errors,[]);
  console.log(JSON.stringify(report,null,2));

@@ -1,5 +1,6 @@
+import Preview from './Preview';
 import Link from 'next/link';
-import { Project, href, projectAction } from '../content/catalog';
+import { Project, href, cursorFor,projectAction } from '../content/catalog';
 import Photo from './Photo';
 
 export default function Card({ p, lead = false }: { p: Project; lead?: boolean }) {
@@ -9,8 +10,8 @@ export default function Card({ p, lead = false }: { p: Project; lead?: boolean }
     : p.category === 'Fotografia' || (landscape && p.category === 'Jornalismo') ? 'photo' : 'document';
   return (
     <article className={'card' + (lead ? ' lead' : '')} data-kind={kind} data-orientation={landscape ? 'landscape' : 'portrait'}>
-      <Link href={href(p)} data-project-transition={p.slug}>
-        <div className="card-img"><Photo photo={p.cover} /></div>
+      <Link href={href(p)} data-project-transition={p.slug} data-cursor={cursorFor(p)}>
+        <div className="card-img"><Photo photo={p.cover} small/>{!!p.videos?.length&&<Preview slug={p.slug}/>}</div>
         <div className="card-byline micro">{p.category}{p.year && ' / ' + p.year}</div>
         <h3>{p.title}</h3>
         <p>{p.summary || p.description}</p>

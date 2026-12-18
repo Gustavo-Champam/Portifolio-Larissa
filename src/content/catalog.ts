@@ -17,6 +17,10 @@ export const filterHref = (category:Category) => '/projetos/categoria/'+category
 export const profile = {name:'Larissa Tirabassi',email:'tirabassi.larissaeduarda@gmail.com',whatsapp:'https://wa.me/5515991188110',linkedin:'https://www.linkedin.com/in/larissatirabassi/'};
 export const siteUrl = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://'+process.env.VERCEL_PROJECT_PRODUCTION_URL : undefined);
 
+export function cursorFor(p:Project){
+ return p.pages?.length?'Folhear':p.videos?.length?'Assistir':p.category==='Jornalismo'?'Ler':'Explorar';
+}
+
 export function projectAction(p:Project){
  const base=href(p);
  if(p.slug==='basquete')return {url:base+'#sequencia-basquete',label:'Ver sequência fotográfica'};

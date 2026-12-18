@@ -11,9 +11,9 @@ export default function Motion(){
   const stage=document.querySelector<HTMLElement>('.video-hero');
   if(stage){
     try{
-      if(!sessionStorage.getItem('lt-capa-vista')){
+      if(!sessionStorage.getItem('lt-atelier-vista')){
         root.classList.add('first-edition');
-        sessionStorage.setItem('lt-capa-vista','1');
+        sessionStorage.setItem('lt-atelier-vista','1');
       }
     }catch{/* Storage can be unavailable in a private browser session. */}
   }

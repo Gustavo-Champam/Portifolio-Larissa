@@ -25,10 +25,12 @@ export default function EntranceLayers({theme,photo,inside}:{theme:Theme;photo:P
   if(theme==='theater') return <div className="tailor-scene">
     {['left','right'].map(side=><div className={'pattern-half pattern-'+side} key={side}><PatternPaper/></div>)}
   </div>;
+  if(theme==='print'&&inside)return <div className="proof-volume"><div><Photo photo={{...inside,alt:''}}/><span><Photo photo={{...photo,alt:''}} eager/></span></div></div>;
   if(theme==='print') return <div className="print-proof">
     {['cyan','magenta'].map(ink=><div className={'proof-pass proof-'+ink} key={ink}><Photo photo={{...photo,alt:''}} eager/></div>)}
   </div>;
   if(['booklet','stack','contact','notice','catalogue','diptych'].includes(theme)) return <div className={'paper-pass paper-'+theme}>
+    {theme==='booklet'&&<><svg className="river" viewBox="0 0 500 300"><path d="M-15 226Q120 287 110 156T300 104T530 33" fill="none" stroke="currentColor" strokeWidth="3" strokeDasharray="8 6"/></svg><b>Porto Feliz</b></>}
     <div className="sample-sheet"><Photo photo={{...(inside||photo),alt:''}} small eager/></div>
   </div>;
   if(theme==='cosmos') return <div className="orbital-light"/>;

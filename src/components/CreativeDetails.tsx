@@ -11,9 +11,9 @@ export default function CreativeDetails(){
   const clean:Array<()=>void>=[];
   if(fine){
    const c=cursor.current;
-   const follow=(e:PointerEvent)=>{if(!c)return;const t=(e.target as HTMLElement).closest<HTMLElement>('[data-cursor]');c.style.transform='translate3d('+e.clientX+'px,'+e.clientY+'px,0)';c.dataset.visible=t?'true':'false';c.textContent=t?.dataset.cursor||''};
+   const follow=(e:PointerEvent)=>{if(!c)return;const t=(e.target as HTMLElement).closest<HTMLElement>('[data-cursor]');c.style.transform='translate3d('+Math.min(e.clientX,innerWidth-92)+'px,'+Math.min(e.clientY,innerHeight-54)+'px,0)';c.dataset.visible=t?'true':'false';c.textContent=t?.dataset.cursor||''};
    const hide=()=>{if(c)c.dataset.visible='false'};
-   window.addEventListener('pointermove',follow,{passive:true});window.addEventListener('blur',hide);document.addEventListener('pointerleave',hide);clean.push(()=>{window.removeEventListener('pointermove',follow);window.removeEventListener('blur',hide);document.removeEventListener('pointerleave',hide);hide()});
+   window.addEventListener('pointermove',follow,{passive:true});window.addEventListener('blur',hide);document.addEventListener('pointerleave',hide);window.addEventListener('scroll',hide);clean.push(()=>{window.removeEventListener('pointermove',follow);window.removeEventListener('blur',hide);window.removeEventListener('scroll',hide);document.removeEventListener('pointerleave',hide);hide()});
    for(const el of document.querySelectorAll<HTMLElement>('.hero-explore,.archive-call .button,.end-links a,.nav-contact,.project-read')){
     const move=(e:PointerEvent)=>{const r=el.getBoundingClientRect();el.style.setProperty('--mag-x',((e.clientX-r.left-r.width/2)*.10)+'px');el.style.setProperty('--mag-y',((e.clientY-r.top-r.height/2)*.14)+'px')};
     const leave=()=>{el.style.setProperty('--mag-x','0px');el.style.setProperty('--mag-y','0px')};el.classList.add('magnetic');el.addEventListener('pointermove',move);el.addEventListener('pointerleave',leave);clean.push(()=>{el.removeEventListener('pointermove',move);el.removeEventListener('pointerleave',leave);leave();el.classList.remove('magnetic')})
